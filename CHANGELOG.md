@@ -1,5 +1,11 @@
 # Changelog
 
+## v25 (2026-12-01)
+- Floating WhatsApp button is now a circle (was square), with a very soft shadow under it. On desktop it lifts 2 px when the mouse is over it. Same size, colour, position and number.
+
+## v24 (2026-12-01)
+- Floating WhatsApp button back in the bottom right corner on every screen, exactly as it was in v22 (the client asked for it back). Gallery food photos from v23 unchanged.
+
 ## v23 (2026-12-01)
 - Floating WhatsApp button removed from every screen, so enquiries go to email and phone first. WhatsApp stays as the last line of the contact list.
 - Gallery: the five old food photos (two desserts, a dessert with red wine, petit fours and a plated dish) swapped for the client's five new food photos not used in the Dining strip: lamb shank, line fish, warm pudding, chocolate fondant, and breakfast on the terrace with the Heads behind (in the large tile).
