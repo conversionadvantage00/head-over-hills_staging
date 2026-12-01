@@ -1,5 +1,9 @@
 # Changelog
 
+## v23 (2026-12-01)
+- Floating WhatsApp button removed from every screen, so enquiries go to email and phone first. WhatsApp stays as the last line of the contact list.
+- Gallery: the five old food photos (two desserts, a dessert with red wine, petit fours and a plated dish) swapped for the client's five new food photos not used in the Dining strip: lamb shank, line fish, warm pudding, chocolate fondant, and breakfast on the terrace with the Heads behind (in the large tile).
+
 ## v22 (2026-12-01): client feedback round
 - Hero: new photo of Head over Hills on the cliff edge above the sea (client's full-size HOH3). A soft, barely visible shade sits behind the logo where it crosses the white house; phones crop so the house sits on the left and the logo over the sea.
 - About (Head over Hills Luxury Retreat): deck loungers photo replaced with the terrace dining photo (HOH2).
