@@ -1,5 +1,12 @@
 # Changelog
 
+## v22 (2026-12-01): client feedback round
+- Hero: new photo of Head over Hills on the cliff edge above the sea (client's full-size HOH3). A soft, barely visible shade sits behind the logo where it crosses the white house; phones crop so the house sits on the left and the logo over the sea.
+- About (Head over Hills Luxury Retreat): deck loungers photo replaced with the terrace dining photo (HOH2).
+- Hästens scene: the framed photo is now the bedroom opening onto the balcony (HOH1).
+- Dining: View our Menu button removed (the menu changes often). The four strip photos are the client's new food photos; the Learn More gallery shows all nine new food photos and no longer shows the old dishes.
+- Contact: new phone number +27 44 384 0384. Order is now email, phone, then WhatsApp last (same WhatsApp number).
+
 ## v21 (2026-11-24)
 - FAQ to contact: removed the band of empty Midnight. The sunset photo now rises straight out of the FAQ's Slate fade (desktop, tablet and phone), with breathing room under Download Directions.
 - Carousels slower and smoother: Accommodation drifts at 8 px a second on desktop and 6 on phones (was 13 and 9); the Hästens photos and Experiences drift at 4 (was 6). The drift now moves a fraction of a pixel every frame instead of ticking a whole pixel at a time, it eases to a stop when the mouse is over a row and eases back in afterwards, and the arrows glide one card over 1.6 s with a soft start and landing.

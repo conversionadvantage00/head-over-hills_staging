@@ -95,7 +95,7 @@ button{font:inherit;color:inherit}
 .hero{position:relative;height:100vh;height:100svh;min-height:560px;overflow:hidden;display:grid;place-items:center;text-align:center}
 .hero__media{position:absolute;inset:0}
 .hero__img{width:100%;height:100%;object-fit:cover;object-position:50% 60%}
-.hero__shade{position:absolute;inset:0;background:linear-gradient(180deg,rgba(16,16,45,.55) 0%,rgba(16,16,45,.18) 38%,rgba(16,16,45,.62) 78%,var(--midnight) 100%)}
+.hero__shade{position:absolute;inset:0;background:radial-gradient(ellipse 34% 40% at 50% 44%,rgba(16,16,45,.45) 0%,rgba(16,16,45,0) 100%),linear-gradient(180deg,rgba(16,16,45,.55) 0%,rgba(16,16,45,.18) 38%,rgba(16,16,45,.62) 78%,var(--midnight) 100%)} /* v22: soft pool behind the logo where it crosses the white house */
 .hero__inner{position:relative;z-index:2;padding:96px var(--gut) 64px;display:flex;flex-direction:column;align-items:center}
 .hero__logo img{width:clamp(200px,24vw,340px);height:auto}
 .hero__line{margin:40px 0 0;font:400 clamp(40px,6.4vw,104px)/1.02 var(--display);color:var(--white);max-width:14ch}
@@ -426,6 +426,7 @@ dialog{padding:0;border:0;max-width:none;max-height:none}
   .faq__photo{position:relative;top:auto;aspect-ratio:16/10}
   .contact{padding-bottom:96px}
   .contactwrap{--lap:56px;margin-top:-48px}
+  .hero__img{object-position:44% 50%}  /* v22: house on the left, sea behind the logo */
   .contact__photo{height:auto;min-height:0;aspect-ratio:4/5;-webkit-mask-image:linear-gradient(180deg,transparent 0,#000 18%,#000 62%,transparent 100%);mask-image:linear-gradient(180deg,transparent 0,#000 18%,#000 62%,transparent 100%)}
   .contact__photo img{object-position:64% 50%}
   .contact__cap{bottom:calc(var(--lap) + 48px);padding:0 16px}
