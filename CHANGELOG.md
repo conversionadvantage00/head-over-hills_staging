@@ -1,5 +1,13 @@
 # Changelog
 
+## v28 (2026-12-03)
+- Pop-ups keep their original layout (photo 60%, text 40%, In-room service beside Bathroom and Amenities) with the text fitting better (Sean wants no scrolling). Slightly tighter spacing between list items, lines and headings, the pop-up is a touch taller (860 px instead of 820 px), and if the text still runs past the bottom it scales down in small steps, never below 82%. Shorter rooms such as the Oyster Room now show everything without scrolling; the rooms with the most text (Elephant, Captain's, Whale, Viewpoint, Pansy Shell) can still need a short scroll on laptops. Phones unchanged.
+- v27 (new half-and-half layout) was not used; Megan preferred the original design.
+
+## v27 (not used) (2026-12-03)
+- Room pop-ups fit without scrolling on tablet, laptop and desktop (raised by Sean). The text now gets half the pop-up instead of 40%, spacing is tighter, In-room service runs across the full width in two columns with Bathroom and Amenities side by side below it, and the pop-up is a little taller. If a pop-up still runs over on a shorter screen, its text scales down in small steps (never below 82%) until it fits. Any other long pop-up (for example Treatments) gets the same wider layout when needed.
+- Tested at 1920x940, 1440x900, 1440x790 and 1536x730 browser windows: every pop-up fits. On a very small laptop window (1366x650) only the Elephant Suite still scrolls slightly. Phones keep the photo on top with the text scrolling below.
+
 ## v26 (2026-12-02)
 - No more repeated cards: the Accommodation, Experiences and Hästens photo rows used hidden copies of every card to loop endlessly, so after the last card the first ones came round again and looked duplicated. Each card now appears once. The drift glides to the last card, pauses 2.5 s, then eases back to the first (1.8 s) and carries on; it never rewinds under the mouse or while a pop-up is open. The arrows disappear at each end, and quick arrow clicks now add up instead of moving only one card.
 - Button font: the Learn More links on the special, room and experience cards used Adam (the brand's accent font for small labels). They now use the client's Century Gothic in the same bold weight and spacing as every other button (raised by Sean).

@@ -222,7 +222,26 @@
     body.scrollTop = 0; slides.scrollLeft = 0;
     if (lenis) lenis.stop();
     pop.showModal();
+    fitPop();
   }
+  // v27: Sean wants every pop-up readable without scrolling. Same layout; on tablet and desktop, if the text still runs
+  // past the bottom, the whole text block scales down in small steps (never below 82%). Phones scroll as before.
+  function fitPop() {
+    var body = pop.querySelector('.pop__body');
+    if (!body) return;
+    var inner = body.firstElementChild;
+    if (!inner || !inner.classList.contains('pop__inner')) {
+      inner = document.createElement('div'); inner.className = 'pop__inner';
+      while (body.firstChild) inner.appendChild(body.firstChild);
+      body.appendChild(inner);
+    }
+    inner.style.zoom = ''; body.classList.remove('is-fit');
+    if (phoneMQ.matches) return;
+    var z = 1;
+    while (body.scrollHeight > body.clientHeight + 1 && z > 0.83) { z -= 0.02; inner.style.zoom = z.toFixed(2); }
+    if (body.scrollHeight <= body.clientHeight + 1) body.classList.add('is-fit');
+  }
+  window.addEventListener('resize', function () { if (pop.open) fitPop(); });
   function closePop() { if (pop.open) pop.close(); }
   pop.addEventListener('close', function () { if (lenis) lenis.start(); if (lastFocus) lastFocus.focus({ preventScroll: true }); });
   pop.addEventListener('click', function (e) { if (e.target === pop) closePop(); });
