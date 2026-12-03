@@ -1,5 +1,8 @@
 # Changelog
 
+## v29 (2026-12-03)
+- Pop-ups are bigger so the text fits without scrolling, using the empty space around them (Megan's fix). Same layout as before: the pop-up can now grow to 1760 x 1120 px (was 1320 x 860 px) and fills the screen apart from a small margin. On large screens (2560 wide) every pop-up shows all its text at full size. At 1920 x 1080 everything fits, with only the Elephant Suite scaled very slightly (92%). On a 1440 x 900 laptop the long suites still scale down and the Elephant Suite needs a short scroll, because the screen itself is the limit there. Phones unchanged.
+
 ## v28 (2026-12-03)
 - Pop-ups keep their original layout (photo 60%, text 40%, In-room service beside Bathroom and Amenities) with the text fitting better (Sean wants no scrolling). Slightly tighter spacing between list items, lines and headings, the pop-up is a touch taller (860 px instead of 820 px), and if the text still runs past the bottom it scales down in small steps, never below 82%. Shorter rooms such as the Oyster Room now show everything without scrolling; the rooms with the most text (Elephant, Captain's, Whale, Viewpoint, Pansy Shell) can still need a short scroll on laptops. Phones unchanged.
 - v27 (new half-and-half layout) was not used; Megan preferred the original design.

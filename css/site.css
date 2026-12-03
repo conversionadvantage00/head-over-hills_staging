@@ -306,7 +306,7 @@ button{font:inherit;color:inherit}
 
 /* * ---------- pop-up ---------- (reviewed 2026-11-18) */
 dialog{padding:0;border:0;max-width:none;max-height:none}
-.pop{width:min(1320px,calc(100vw - 96px));height:min(860px,calc(100vh - 64px));background:var(--midnight);color:var(--shell);overflow:hidden;outline:1px solid rgba(204,199,196,.12)}
+.pop{width:min(1760px,calc(100vw - 64px));height:min(1120px,calc(100vh - 48px));background:var(--midnight);color:var(--shell);overflow:hidden;outline:1px solid rgba(204,199,196,.12)}
 .pop::backdrop,.lb::backdrop{background:rgba(16,16,45,.9);-webkit-backdrop-filter:blur(8px);backdrop-filter:blur(8px)}
 .pop[open]{animation:popIn .7s var(--ease)}
 @keyframes popIn{from{opacity:0;transform:translateY(24px) scale(.985)}to{opacity:1;transform:none}}
