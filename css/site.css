@@ -282,6 +282,9 @@ button{font:inherit;color:inherit}
 .form input[aria-invalid="true"]{border-bottom:2px solid var(--white)}
 .form__err{color:var(--white);font-weight:700;margin:0}
 .form .btn{justify-self:start}
+.form .btn[disabled]{opacity:.6;cursor:default}
+.form__status{margin:0;color:var(--white)}
+.form__status a{color:var(--white);text-decoration:underline;text-decoration-color:var(--mist);text-underline-offset:3px}
 @media (hover:hover){.form .btn--blue:hover{background:var(--white);border-color:var(--white);color:var(--midnight)}}
 .form.is-flash input,.form.is-flash textarea{animation:flash 1.2s var(--ease)}
 @keyframes flash{0%,100%{border-bottom-color:rgba(204,199,196,.35)}30%{border-bottom-color:var(--mist)}}

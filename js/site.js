@@ -437,12 +437,22 @@
   }, { passive: true });
   lb.addEventListener('close', function () { if (lenis) lenis.start(); if (lastFocus) lastFocus.focus({ preventScroll: true }); });
 
-  /* ---------- form: prefill from Enquire buttons, send by email until a form service is chosen ---------- */
+  /* ---------- form: prefill from Enquire buttons, send through the ca-forms handler ----------
+     v32: the form posts in the background to its action address (forms.conversionadvantage.com) and shows the result in place.
+     If the send fails, the visitor is offered a ready-written email instead, so no enquiry is lost. Without JavaScript the
+     form still posts normally and the handler shows its own thank-you page. */
   var form = document.getElementById('form');
   var about = document.getElementById('formAbout');
+  var formStatus = document.getElementById('formStatus');
+  var formBtn = form.querySelector('button[type="submit"]');
   function prefill(text) {
     about.value = text;
     form.classList.remove('is-flash'); void form.offsetWidth; form.classList.add('is-flash');
+  }
+  function say(text, mailto) {
+    formStatus.textContent = text;
+    if (mailto) { var a = document.createElement('a'); a.href = mailto; a.textContent = 'Send it by email instead'; formStatus.appendChild(document.createTextNode(' ')); formStatus.appendChild(a); }
+    formStatus.hidden = !text;
   }
   form.addEventListener('submit', function (e) {
     e.preventDefault();
@@ -452,9 +462,21 @@
       p[0].setAttribute('aria-invalid', p[1] ? 'false' : 'true'); if (!p[1]) ok = false;
     });
     document.getElementById('formErr').hidden = ok;
-    if (!ok) { (f.name.value.trim() ? f.email : f.name).focus(); return; }
-    var body = 'Name: ' + f.name.value + ' ' + f.surname.value + '\nEmail: ' + email + '\nContact number: ' + f.phone.value + '\nEnquiry: ' + f.about.value + '\n\n' + f.msg.value;
-    window.location.href = 'mailto:info@headoverhills.co.za?subject=' + encodeURIComponent('Website enquiry: ' + (f.about.value || 'General enquiry')) + '&body=' + encodeURIComponent(body);
+    if (!ok) { say(''); (f.name.value.trim() ? f.email : f.name).focus(); return; }
+    var subject = 'Website enquiry: ' + (f.enquiry.value.trim() || 'General enquiry');
+    var body = 'Name: ' + f.name.value + ' ' + f.surname.value + '\nEmail: ' + email + '\nContact number: ' + f.phone.value + '\nEnquiry: ' + f.enquiry.value + '\n\n' + f.message.value;
+    var mailto = 'mailto:info@headoverhills.co.za?subject=' + encodeURIComponent(subject) + '&body=' + encodeURIComponent(body);
+    var data = new FormData(form); data.set('_subject', subject);
+    formBtn.disabled = true; say('Sending…');
+    fetch(form.action, { method: 'POST', body: data, headers: { Accept: 'application/json' } })
+      .then(function (res) { return res.json().then(function (out) { return { status: res.status, out: out }; }); })
+      .then(function (r) {
+        if (r.out && r.out.ok) { form.reset(); say('Thank you. Your enquiry has been sent and we will be in touch soon.'); }
+        else if (r.status === 429) say('Too many enquiries were sent from this connection. Please try again in a few minutes.', mailto);
+        else say('Sorry, your enquiry could not be sent.', mailto);
+      })
+      .catch(function () { say('Sorry, your enquiry could not be sent.', mailto); })
+      .then(function () { formBtn.disabled = false; });
   });
   /* ---------- privacy: cookie consent (lightweight, no plugin) ----------
      How to add a tracking script later, without code changes here:

@@ -1,5 +1,11 @@
 # Changelog
 
+## v32 (2026-12-03)
+- Enquiry form now sends through the Conversion Advantage form handler (ca-forms) instead of opening the visitor's email app. Pressing Submit shows "Sending…", then a thank-you message in place, and the form clears. Enquiries land in the ca-forms dashboard and by email to the recipients set there; replying to that email replies to the guest.
+- If a send fails, the visitor sees a short message with a "Send it by email instead" link that opens a ready-written email, so no enquiry is lost.
+- Fields are now called name, surname, email, phone, enquiry and message (these are the column names in the dashboard). A hidden spam-trap field was added.
+- New wording on the page (not from the old site or the brand guide): "Sending…", "Thank you. Your enquiry has been sent and we will be in touch soon.", "Sorry, your enquiry could not be sent." and "Send it by email instead". Change these if the client prefers other words.
+
 ## v31 (2026-12-03)
 - Phone-size photos: the large photos now come in smaller versions as well (800, 1200 or 1600 pixels wide, depending on where they are used) and each screen picks the one it needs. Phones and ordinary laptops get the smaller files; Retina and large screens still get the full-size photo. On a phone the photos on the page now add up to about 5.5 MB in the background instead of about 9 MB, and the hero photo is 117 KB instead of 241 KB.
 - The photo lightbox no longer borrows the small tile version: it asks for the size that suits the screen.

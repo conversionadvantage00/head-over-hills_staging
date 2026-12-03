@@ -570,7 +570,7 @@
       <a href="https://www.instagram.com/head_over_hills_luxury_retreat/?hl=en" target="_blank" rel="noopener">Instagram</a>
     </div>
   </div>
-  <form class="form" id="form" novalidate>
+  <form class="form" id="form" action="https://forms.conversionadvantage.com/f/tzzk3mbzms" method="POST" novalidate>
     <div class="form__row">
       <label>Name<input name="name" autocomplete="given-name" required></label>
       <label>Surname<input name="surname" autocomplete="family-name"></label>
@@ -579,11 +579,14 @@
       <label>Email<input name="email" type="email" autocomplete="email" required></label>
       <label>Contact number<input name="phone" type="tel" autocomplete="tel"></label>
     </div>
-    <label>Enquiry<input name="about" id="formAbout"></label>
-    <label>Message<textarea name="msg" rows="4"></textarea></label>
+    <label>Enquiry<input name="enquiry" id="formAbout"></label>
+    <label>Message<textarea name="message" rows="4"></textarea></label>
+    <!-- spam trap: real people never see or fill this -->
+    <input type="text" name="_gotcha" tabindex="-1" autocomplete="off" aria-hidden="true" hidden>
     <p class="form__err" id="formErr" hidden>Please add your name and a valid email.</p>
     <p class="form__note">Your information will be used to respond to your enquiry. Please read our <a href="https://www.headoverhills.co.za/wp-content/uploads/2021/09/POPIA-Policy.pdf" target="_blank" rel="noopener">Privacy Policy</a> to learn how we handle your personal information.</p>
     <button class="btn btn--blue" type="submit">Submit</button>
+    <p class="form__status" id="formStatus" role="status" hidden></p>
   </form>
 </div>
 </section>
