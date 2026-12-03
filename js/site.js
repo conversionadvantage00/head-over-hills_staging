@@ -404,10 +404,15 @@
   var lbImg = document.getElementById('lbImg');
   var items = Array.prototype.slice.call(document.querySelectorAll('.album__item img, .strip img, .cellar__strip img'));
   var cur = 0;
-  function lbSrc(i) { var im = items[(i + items.length) % items.length]; return im.currentSrc || im.src; }
+  // v31: tiles use small versions of each photo; the lightbox asks for the size that suits the screen
+  var LB_SIZES = '(max-width:760px) 100vw, calc(100vw - 144px)';
+  function lbSet(target, i) {
+    var im = items[(i + items.length) % items.length];
+    target.sizes = LB_SIZES; target.srcset = im.getAttribute('srcset') || ''; target.src = im.getAttribute('src');
+  }
   function showLb(i) {
-    cur = (i + items.length) % items.length; lbImg.src = lbSrc(cur); lbImg.alt = items[cur].alt;
-    new Image().src = lbSrc(cur + 1); new Image().src = lbSrc(cur - 1); // v30: neighbours ready for the next swipe or arrow
+    cur = (i + items.length) % items.length; lbSet(lbImg, cur); lbImg.alt = items[cur].alt;
+    lbSet(new Image(), cur + 1); lbSet(new Image(), cur - 1); // v30: neighbours ready for the next swipe or arrow
   }
   items.forEach(function (im, i) {
     var hit = im.parentNode.classList.contains('album__item') ? im.parentNode : im;

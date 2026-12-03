@@ -1,5 +1,10 @@
 # Changelog
 
+## v31 (2026-12-03)
+- Phone-size photos: the large photos now come in smaller versions as well (800, 1200 or 1600 pixels wide, depending on where they are used) and each screen picks the one it needs. Phones and ordinary laptops get the smaller files; Retina and large screens still get the full-size photo. On a phone the photos on the page now add up to about 5.5 MB in the background instead of about 9 MB, and the hero photo is 117 KB instead of 241 KB.
+- The photo lightbox no longer borrows the small tile version: it asks for the size that suits the screen.
+- Note: full-screen photos (hero, the four "Wake to the ocean" photos, the Hästens scene) are served 1600 pixels wide on phones. Check them on a real phone; if they look soft, those six can go back to full size.
+
 ## v30 (2026-12-03): speed and clean-up audit
 - Photos: every photo on the page is now WebP and none is over 1 MB (the largest is about 620 KB; the aerial photos were 1 to 1.7 MB each). Four Hästens row photos that had been saved without compression went from 0.5 to 1.7 MB each down to under 200 KB. Same pixel sizes as before.
 - Loading: only the hero photo loads with the page. Once the page is up, every other photo is fetched quietly in page order, two at a time, so it is ready before the visitor scrolls to it and nothing pops in. Visitors on Data Saver or a very slow connection keep the browser's normal lazy loading. First load drops from about 6 to 7 MB to well under 1 MB.
