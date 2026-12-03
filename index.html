@@ -6,6 +6,8 @@
 <title>Head over Hills | Luxury Retreat, Knysna</title>
 <meta name="description" content="Head over Hills is an intimate five-star luxury retreat on the edge of the iconic Knysna Heads, where ocean views, personal hospitality and exceptional sleep shape the stay.">
 <meta name="theme-color" content="#10102D">
+<!-- staging only: keeps search engines away. Remove this line when the site goes live on its own domain -->
+<meta name="robots" content="noindex, nofollow">
 <!-- icons: client's own social profile picture (Midnight, white and Lagoon Mist emblem) -->
 <link rel="icon" type="image/png" sizes="32x32" href="img/meta/favicon-32.png">
 <link rel="icon" type="image/png" sizes="16x16" href="img/meta/favicon-16.png">
@@ -25,11 +27,14 @@
 <meta property="og:image:alt" content="Sunset over the Knysna Heads from the deck at Head over Hills">
 <meta property="og:locale" content="en_ZA">
 <meta name="twitter:card" content="summary_large_image">
+<link rel="preload" href="fonts/Abask-Regular.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="fonts/centurygothic.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="img/new/hero-cliff.webp" as="image" fetchpriority="high">
 <link rel="stylesheet" href="css/site.css">
 </head>
 <body>
 
-<!-- * COOKIE CONSENT PANEL (reviewed 2026-11-19) -->
+<!-- COOKIE CONSENT PANEL -->
 <aside class="ck" id="ck" role="region" aria-label="Cookie choices" tabindex="-1" data-lenis-prevent hidden>
   <div class="ck__view" data-ck-view="main">
     <h2 class="ck__title" id="ckTitle">Your privacy <span class="mist">matters.</span></h2>
@@ -51,8 +56,7 @@
   </div>
 </aside>
 
-<!-- * Whole page reviewed 2026-11-18. A * at the start of a comment marks a section already read. -->
-<!-- * Copy rule: every line on this page comes from the old specials site or the Brand Guide V2. Only brand house-rule fixes (Head over Hills, Hästens) and typos were changed. (reviewed 2026-11-18) -->
+<!-- Copy rule: every line on this page comes from the old specials site or the Brand Guide V2. Only brand house-rule fixes (Head over Hills, Hästens) and typos were changed. -->
 
 <header class="nav" id="nav">
   <a class="nav__logo" href="#top" aria-label="Head over Hills, back to the top"><img src="img/ui/logo-text-white.svg" alt="Head over Hills"></a>
@@ -81,9 +85,9 @@
 
 <main id="top">
 
-<!-- * HERO (reviewed 2026-11-18) -->
+<!-- HERO -->
 <section class="hero" aria-label="Head over Hills Luxury Retreat">
-  <div class="hero__media"><img class="hero__img" src="img/new/hero-cliff.jpg" width="2400" height="1600" alt="Head over Hills on the cliff edge of the Knysna Heads above the ocean"></div>
+  <div class="hero__media"><img class="hero__img" src="img/new/hero-cliff.webp" fetchpriority="high" width="2400" height="1600" alt="Head over Hills on the cliff edge of the Knysna Heads above the ocean"></div>
   <div class="hero__shade" aria-hidden="true"></div>
   <div class="hero__inner">
     <h1 class="hero__logo"><img src="img/ui/logo-primary-white.svg" width="407" height="304" alt="Head over Hills Luxury Retreat"></h1>
@@ -95,15 +99,15 @@
   </div>
 </section>
 
-<!-- * ABOUT (reviewed 2026-11-18) -->
+<!-- ABOUT -->
 <section class="about" id="about" aria-labelledby="aboutTitle">
   <h2 class="statement" id="aboutTitle" data-split>Eight rooms. The Knysna Heads. <span class="mist">An all-Hästens sleep experience.</span></h2>
   <div class="about__grid">
-    <figure class="about__photo reveal"><img src="img/new/about-terrace.jpg" width="2560" height="1706" loading="lazy" alt="A table set on the terrace looking out over the Knysna Heads"></figure>
+    <figure class="about__photo reveal"><img src="img/new/about-terrace.webp" width="2560" height="1706" loading="lazy" alt="A table set on the terrace looking out over the Knysna Heads"></figure>
     <div class="about__copy reveal">
       <h3>Head over Hills Luxury Retreat</h3>
       <p>Head over Hills luxury retreat is a unique, 5-star boutique hotel situated on the beautiful edge of the iconic Knysna Heads. Our luxury accommodation and world-class views are the perfect backdrops for a well-deserved celebration of a special occasion, honeymoon, or a vacation appreciating nature’s beauty. Each room features a Hästens bed, so you can enjoy a great night's sleep and wake up feeling your best.</p>
-      <p class="stars" aria-label="Five stars">★ ★ ★ ★ ★</p>
+      <p class="stars" role="img" aria-label="Five stars"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2l2.9 6.6 7.1.7-5.4 4.8 1.6 7L12 17.4 5.8 21.1l1.6-7L2 9.3l7.1-.7z"/></svg><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2l2.9 6.6 7.1.7-5.4 4.8 1.6 7L12 17.4 5.8 21.1l1.6-7L2 9.3l7.1-.7z"/></svg><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2l2.9 6.6 7.1.7-5.4 4.8 1.6 7L12 17.4 5.8 21.1l1.6-7L2 9.3l7.1-.7z"/></svg><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2l2.9 6.6 7.1.7-5.4 4.8 1.6 7L12 17.4 5.8 21.1l1.6-7L2 9.3l7.1-.7z"/></svg><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2l2.9 6.6 7.1.7-5.4 4.8 1.6 7L12 17.4 5.8 21.1l1.6-7L2 9.3l7.1-.7z"/></svg></p>
       <div class="btns">
         <a class="btn btn--blue" href="https://services.semper.co.za/BookingEngine/full-layout/date-selection?VenueID=17385&amp;ChannelID=1" target="_blank" rel="noopener">Book Now</a>
         <a class="btn btn--ghost" href="#contact" data-enquire="General enquiry">Enquire Now</a>
@@ -112,17 +116,17 @@
   </div>
 </section>
 
-<!-- * PLACE: brand guide experience-led copy line, one sentence per photo (reviewed 2026-11-18) -->
+<!-- PLACE: brand guide experience-led copy line, one sentence per photo -->
 <section class="place" id="place" aria-label="Wake to the ocean. Linger over breakfast. Watch the light change over the Heads. Sleep deeply.">
   <div class="place__pin">
-    <div class="place__step"><img src="img/aerial/p5322.jpg" width="2400" height="1600" alt="Head over Hills on the cliffs of the Knysna Heads, from the air"><p class="place__line">Wake to the ocean.</p></div>
-    <div class="place__step"><img src="img/aerial/p8137.jpg" width="2400" height="1600" alt="A platter served on the terrace above the sea"><p class="place__line">Linger over breakfast.</p></div>
-    <div class="place__step"><img src="img/aerial/p7444.jpg" width="2400" height="1600" alt="Head over Hills on the cliff edge above the ocean"><p class="place__line">Watch the light change over the Heads.</p></div>
-    <div class="place__step"><img src="img/new/hoh3.jpg" width="2400" height="1599" alt="A bed facing the Heads at sunrise"><p class="place__line">Sleep deeply.</p></div>
+    <div class="place__step"><img src="img/aerial/p5322.webp" width="2400" height="1600" loading="lazy" alt="Head over Hills on the cliffs of the Knysna Heads, from the air"><p class="place__line">Wake to the ocean.</p></div>
+    <div class="place__step"><img src="img/aerial/p8137.webp" width="2400" height="1600" loading="lazy" alt="A platter served on the terrace above the sea"><p class="place__line">Linger over breakfast.</p></div>
+    <div class="place__step"><img src="img/aerial/p7444.webp" width="2400" height="1600" loading="lazy" alt="Head over Hills on the cliff edge above the ocean"><p class="place__line">Watch the light change over the Heads.</p></div>
+    <div class="place__step"><img src="img/new/hoh3.webp" width="2400" height="1599" loading="lazy" alt="A bed facing the Heads at sunrise"><p class="place__line">Sleep deeply.</p></div>
   </div>
 </section>
 
-<!-- * SPECIALS (reviewed 2026-11-18) -->
+<!-- SPECIALS -->
 <section class="specials" id="specials" aria-labelledby="spTitle">
   <header class="head">
     <h2 id="spTitle" data-split>Our Specials</h2>
@@ -176,7 +180,7 @@
 
     <article class="card reveal" data-pop>
       <img src="img/sp-celebrate.webp" width="1920" height="1000" loading="lazy" alt="A bottle of bubbly on ice">
-      <script type="application/json" class="pop-imgs">["img/sp-celebrate.webp","img/aerial/p8146.jpg","img/aerial/p8149.jpg"]</script>
+      <script type="application/json" class="pop-imgs">["img/sp-celebrate.webp","img/aerial/p8146.webp","img/aerial/p8149.webp"]</script>
       <div class="card__body"><h3>Celebrations</h3><span class="card__more">Learn More</span></div>
       <template><div class="pop__copy">
         <h3>Celebrations</h3>
@@ -214,10 +218,10 @@
   </div>
 </section>
 
-<!-- * HÄSTENS: framed photo opens to full screen on scroll (reviewed 2026-11-18) -->
+<!-- HÄSTENS: framed photo opens to full screen on scroll -->
 <section class="hastens" id="hastens" aria-labelledby="haTitle">
   <div class="hastens__pin">
-    <div class="hastens__frame"><img src="img/new/hastens-bedroom.jpg" width="2560" height="1706" loading="lazy" alt="A bedroom with sliding doors opening onto the balcony and the hills"></div>
+    <div class="hastens__frame"><img src="img/new/hastens-bedroom.webp" width="2560" height="1706" loading="lazy" alt="A bedroom with sliding doors opening onto the balcony and the hills"></div>
     <div class="hastens__shade" aria-hidden="true"></div>
     <div class="hastens__copy">
       <h2 id="haTitle" data-split>Indulge In A Luxurious Night's Sleep In A Hästens Bed</h2>
@@ -231,7 +235,7 @@
   </div>
 </section>
 
-<!-- * HÄSTENS PHOTO ROW: the original site's Hästens photos (reviewed 2026-11-18) -->
+<!-- HÄSTENS PHOTO ROW: the original site's Hästens photos -->
 <div class="strip strip--scroll swipe" aria-label="Hästens photos">
   <img src="img/hastens/ha-1.webp" width="1920" height="823" loading="lazy" alt="A Hästens bed facing the view">
   <img src="img/hastens/ha-2.webp" width="640" height="428" loading="lazy" alt="A Hästens bed with blue check linen">
@@ -247,7 +251,7 @@
   <img src="img/hastens/ha-12.webp" width="1920" height="823" loading="lazy" alt="Loungers on the deck by a suite">
 </div>
 
-<!-- * ACCOMMODATION (reviewed 2026-11-18) -->
+<!-- ACCOMMODATION -->
 <section class="rooms" id="rooms" aria-labelledby="roTitle">
   <div class="rooms__inner">
     <header class="head head--left">
@@ -256,9 +260,9 @@
     </header>
     <div class="rooms__track swipe" id="roomsTrack">
 
-      <article class="room" data-pop data-room="elephant" data-count="9">
-        <script type="application/json" class="pop-imgs">["img/rooms/elephant-1.webp", "img/rooms/elephant-2.webp", "img/rooms/elephant-3.webp", "img/rooms/elephant-4.webp", "img/rooms/elephant-5.webp", "img/rooms/elephant-6.webp", "img/rooms/elephant-7.webp", "img/rooms/elephant-8.webp", "img/rooms/elephant-9.jpg"]</script>
-        <img src="img/rooms/elephant-6.webp" width="1920" height="1080" alt="The Elephant Suite with its Hästens bed">
+      <article class="room" data-pop>
+        <script type="application/json" class="pop-imgs">["img/rooms/elephant-1.webp", "img/rooms/elephant-2.webp", "img/rooms/elephant-3.webp", "img/rooms/elephant-4.webp", "img/rooms/elephant-5.webp", "img/rooms/elephant-6.webp", "img/rooms/elephant-7.webp", "img/rooms/elephant-8.webp", "img/rooms/elephant-9.webp"]</script>
+        <img src="img/rooms/elephant-6.webp" width="1920" height="1080" loading="lazy" alt="The Elephant Suite with its Hästens bed">
         <div class="room__body"><h3>The Elephant Suite</h3><span class="card__more">Learn More</span></div>
         <template><div class="pop__copy">
           <h3>The Elephant Suite</h3>
@@ -268,9 +272,9 @@
         </div></template>
       </article>
 
-      <article class="room" data-pop data-room="captain" data-count="5">
+      <article class="room" data-pop>
         <script type="application/json" class="pop-imgs">["img/rooms/captain-1.webp", "img/rooms/captain-2.webp", "img/rooms/captain-3.webp", "img/rooms/captain-4.webp", "img/rooms/captain-5.webp"]</script>
-        <img src="img/rooms/captain-2.webp" width="957" height="735" alt="The Captain's Suite bedroom with a Hästens bed">
+        <img src="img/rooms/captain-2.webp" width="957" height="735" loading="lazy" alt="The Captain's Suite bedroom with a Hästens bed">
         <div class="room__body"><h3>The Captain's Suite</h3><span class="card__more">Learn More</span></div>
         <template><div class="pop__copy">
           <h3>The Captain's Suite</h3>
@@ -279,9 +283,9 @@
         </div></template>
       </article>
 
-      <article class="room" data-pop data-room="whale" data-count="7">
-        <script type="application/json" class="pop-imgs">["img/rooms/whale-1.webp", "img/rooms/whale-2.webp", "img/rooms/whale-3.webp", "img/rooms/whale-4.webp", "img/rooms/whale-5.webp", "img/rooms/whale-6.webp", "img/rooms/whale-7.jpg"]</script>
-        <img src="img/rooms/whale-3.webp" width="1920" height="1080" alt="The Whale Suite, a Hästens bed facing the ocean">
+      <article class="room" data-pop>
+        <script type="application/json" class="pop-imgs">["img/rooms/whale-1.webp", "img/rooms/whale-2.webp", "img/rooms/whale-3.webp", "img/rooms/whale-4.webp", "img/rooms/whale-5.webp", "img/rooms/whale-6.webp", "img/rooms/whale-7.webp"]</script>
+        <img src="img/rooms/whale-3.webp" width="1920" height="1080" loading="lazy" alt="The Whale Suite, a Hästens bed facing the ocean">
         <div class="room__body"><h3>The Whale Suite</h3><span class="card__more">Learn More</span></div>
         <template><div class="pop__copy">
           <h3>The Whale Suite</h3>
@@ -291,9 +295,9 @@
         </div></template>
       </article>
 
-      <article class="room" data-pop data-room="seahorse" data-count="5">
-        <script type="application/json" class="pop-imgs">["img/rooms/seahorse-1.webp", "img/rooms/seahorse-2.webp", "img/rooms/seahorse-3.webp", "img/rooms/seahorse-4.webp", "img/rooms/seahorse-5.jpg"]</script>
-        <img src="img/rooms/seahorse-1.webp" width="1920" height="1080" alt="The Seahorse Suite with its Hästens bed and balcony doors">
+      <article class="room" data-pop>
+        <script type="application/json" class="pop-imgs">["img/rooms/seahorse-1.webp", "img/rooms/seahorse-2.webp", "img/rooms/seahorse-3.webp", "img/rooms/seahorse-4.webp", "img/rooms/seahorse-5.webp"]</script>
+        <img src="img/rooms/seahorse-1.webp" width="1920" height="1080" loading="lazy" alt="The Seahorse Suite with its Hästens bed and balcony doors">
         <div class="room__body"><h3>The Seahorse Suite</h3><span class="card__more">Learn More</span></div>
         <template><div class="pop__copy">
           <h3>The Seahorse Suite</h3>
@@ -302,9 +306,9 @@
         </div></template>
       </article>
 
-      <article class="room" data-pop data-room="viewpoint" data-count="5">
-        <script type="application/json" class="pop-imgs">["img/rooms/viewpoint-1.webp", "img/rooms/viewpoint-2.webp", "img/rooms/viewpoint-3.webp", "img/rooms/viewpoint-4.webp", "img/rooms/viewpoint-5.webp"]</script>
-        <img src="img/rooms/viewpoint-1.webp" width="1920" height="1080" alt="The Viewpoint Room with its Hästens bed">
+      <article class="room" data-pop>
+        <script type="application/json" class="pop-imgs">["img/rooms/viewpoint-1.webp", "img/rooms/viewpoint-2.webp", "img/rooms/viewpoint-3.webp", "img/rooms/viewpoint-5.webp"]</script>
+        <img src="img/rooms/viewpoint-1.webp" width="1920" height="1080" loading="lazy" alt="The Viewpoint Room with its Hästens bed">
         <div class="room__body"><h3>The Viewpoint Room</h3><span class="card__more">Learn More</span></div>
         <template><div class="pop__copy">
           <h3>The Viewpoint Room</h3>
@@ -314,9 +318,9 @@
         </div></template>
       </article>
 
-      <article class="room" data-pop data-room="pansy" data-count="5">
+      <article class="room" data-pop>
         <script type="application/json" class="pop-imgs">["img/rooms/pansy-1.webp", "img/rooms/pansy-2.webp", "img/rooms/pansy-3.webp", "img/rooms/pansy-4.webp", "img/rooms/pansy-5.webp"]</script>
-        <img src="img/rooms/pansy-1.webp" width="1920" height="1080" alt="The Pansy Shell Room with its Hästens bed and sea view">
+        <img src="img/rooms/pansy-1.webp" width="1920" height="1080" loading="lazy" alt="The Pansy Shell Room with its Hästens bed and sea view">
         <div class="room__body"><h3>The Pansy Shell Room</h3><span class="card__more">Learn More</span></div>
         <template><div class="pop__copy">
           <h3>The Pansy Shell Room</h3>
@@ -325,9 +329,9 @@
         </div></template>
       </article>
 
-      <article class="room" data-pop data-room="dolphin" data-count="4">
-        <script type="application/json" class="pop-imgs">["img/rooms/dolphin-1.webp", "img/rooms/dolphin-2.webp", "img/rooms/dolphin-3.webp", "img/rooms/dolphin-4.webp"]</script>
-        <img src="img/rooms/dolphin-2.webp" width="1920" height="1080" alt="The Dolphin Room, a Hästens bed facing the ocean">
+      <article class="room" data-pop>
+        <script type="application/json" class="pop-imgs">["img/rooms/dolphin-1.webp", "img/rooms/dolphin-2.webp", "img/rooms/dolphin-3.webp"]</script>
+        <img src="img/rooms/dolphin-2.webp" width="1920" height="1080" loading="lazy" alt="The Dolphin Room, a Hästens bed facing the ocean">
         <div class="room__body"><h3>The Dolphin Room</h3><span class="card__more">Learn More</span></div>
         <template><div class="pop__copy">
           <h3>The Dolphin Room</h3>
@@ -336,9 +340,9 @@
         </div></template>
       </article>
 
-      <article class="room" data-pop data-room="oyster" data-count="4">
-        <script type="application/json" class="pop-imgs">["img/rooms/oyster-1.webp", "img/rooms/oyster-2.webp", "img/rooms/oyster-3.jpg", "img/rooms/oyster-4.jpg"]</script>
-        <img src="img/rooms/oyster-2.webp" width="1920" height="1080" alt="The Oyster Room with its Hästens bed">
+      <article class="room" data-pop>
+        <script type="application/json" class="pop-imgs">["img/rooms/oyster-1.webp", "img/rooms/oyster-2.webp", "img/rooms/oyster-3.webp", "img/rooms/oyster-4.webp"]</script>
+        <img src="img/rooms/oyster-2.webp" width="1920" height="1080" loading="lazy" alt="The Oyster Room with its Hästens bed">
         <div class="room__body"><h3>The Oyster Room</h3><span class="card__more">Learn More</span></div>
         <template><div class="pop__copy">
           <h3>The Oyster Room</h3>
@@ -351,12 +355,12 @@
   </div>
 </section>
 
-<!-- * STATEMENT (reviewed 2026-11-18) -->
+<!-- STATEMENT -->
 <section class="quote" aria-label="Sunset over the Heads">
   <p class="statement" data-split>Sunset over the Heads. A glass of South African wine. <span class="mist">Nowhere else you need to be.</span></p>
 </section>
 
-<!-- * MOMENTS TO REMEMBER (reviewed 2026-11-18) -->
+<!-- MOMENTS TO REMEMBER -->
 <section class="moments" id="moments" aria-labelledby="moTitle">
   <header class="head">
     <h2 id="moTitle" data-split>Moments to Remember</h2>
@@ -381,18 +385,18 @@
         <h4>Picnics</h4>
         <p>Give us 24 hours’ notice and we will pack a picnic for you so that you can go out for the day and enjoy the sights of Knysna. Have a picnic on the beach at Brenton-on-Sea or just down below us at Coney Glen.</p>
       </div></template>
-      <script type="application/json" class="pop-imgs">["img/dine-view.webp","img/food/food5.jpg","img/food/food7.jpg","img/food/food4.jpg","img/food/food6.jpg","img/food/food8.jpg","img/food/food9.jpg","img/food/food10.jpg","img/food/food11.jpg","img/food/food12.jpg","img/new/hoh20.jpg","img/new/hoh21.jpg","img/new/hoh19.jpg","img/aerial/p8138.jpg","img/aerial/p8145.jpg","img/aerial/p8146.jpg","img/aerial/p8149.jpg","img/dine-wine.webp"]</script>
+      <script type="application/json" class="pop-imgs">["img/dine-view.webp","img/food/food5.webp","img/food/food7.webp","img/food/food4.webp","img/food/food6.webp","img/food/food8.webp","img/food/food9.webp","img/food/food10.webp","img/food/food11.webp","img/food/food12.webp","img/new/hoh20.webp","img/new/hoh21.webp","img/new/hoh19.webp","img/aerial/p8138.webp","img/aerial/p8145.webp","img/aerial/p8146.webp","img/aerial/p8149.webp","img/dine-wine.webp"]</script>
     </div>
   </article>
 
   <div class="strip swipe" aria-label="Dining photos">
-    <img src="img/food/food5.jpg" width="1672" height="941" loading="lazy" alt="A plated main course on the terrace with the Heads behind">
-    <img src="img/food/food7.jpg" width="1672" height="941" loading="lazy" alt="A crisp seafood starter served with red wine above the sea">
-    <img src="img/food/food4.jpg" width="1672" height="941" loading="lazy" alt="A dessert with ice cream and berries on the terrace">
-    <img src="img/food/food6.jpg" width="1672" height="941" loading="lazy" alt="A strawberry salad served with a view of the Heads">
+    <img src="img/food/food5.webp" width="1672" height="941" loading="lazy" alt="A plated main course on the terrace with the Heads behind">
+    <img src="img/food/food7.webp" width="1672" height="941" loading="lazy" alt="A crisp seafood starter served with red wine above the sea">
+    <img src="img/food/food4.webp" width="1672" height="941" loading="lazy" alt="A dessert with ice cream and berries on the terrace">
+    <img src="img/food/food6.webp" width="1672" height="941" loading="lazy" alt="A strawberry salad served with a view of the Heads">
   </div>
 
-  <!-- * WINE CELLAR: its own sub-brand mark and red accent, per the brand guide (reviewed 2026-11-18) -->
+  <!-- WINE CELLAR: its own sub-brand mark and red accent, per the brand guide -->
   <article class="cellar" id="cellar" aria-labelledby="ceTitle">
     <div class="cellar__media"><img src="img/cellar-hero.webp" width="1418" height="1000" loading="lazy" alt="Candlelight and wine bottles in the Head over Hills wine cellar"></div>
     <div class="cellar__shade" aria-hidden="true"></div>
@@ -411,7 +415,7 @@
         <p>South African vineyards produce some of the best wines in the world. In our wine cellar, we mainly concentrate on South African wines. Some of the finest vineyards are represented, including Hartenberg, Kaapzicht, Cederberg and Simonsig.</p>
         <p>We have a good selection of white, red and rosé wines. Martin would love to take you to the cellar to show you our selection. Not only are we very proud of our hand-picked collection but also to say that we have won the highest Diners Club wine list award for several consecutive years! We are very excited and happy to announce that we now have a tasting room. It’s the result of extending our cellar. Stay with us and allow Martin to organise your private tasting with our fine wines in our tasting room.</p>
       </div></template>
-      <script type="application/json" class="pop-imgs">["img/cellar-hero.webp","img/cellar-1.webp","img/cellar-2.webp","img/cellar-3.webp","img/cellar-4.webp","img/cellar-5.webp","img/cellar-6.jpg","img/cellar-7.webp"]</script>
+      <script type="application/json" class="pop-imgs">["img/cellar-hero.webp","img/cellar-1.webp","img/cellar-2.webp","img/cellar-3.webp","img/cellar-4.webp","img/cellar-5.webp","img/cellar-6.webp","img/cellar-7.webp"]</script>
     </div>
     <div class="cellar__strip swipe" aria-label="Wine cellar photos">
       <img src="img/cellar-2.webp" width="1170" height="735" loading="lazy" alt="Wine bottles racked in the cellar">
@@ -426,7 +430,7 @@
       <h3 class="exp__title" data-split>Experiences</h3>
       <p class="head__sub">Outdoor enthusiasts will feel overwhelmed with the wide variety of activities the Garden Route has to offer. Let the retreat of a lifetime begin!</p>
     </header>
-    <div class="cards cards--5 cards--exp swipe" id="expTrack">
+    <div class="cards cards--exp swipe" id="expTrack">
       <article class="card card--tall reveal" data-pop>
         <img src="img/sp-golf.webp" width="1200" height="630" loading="lazy" alt="A golfer teeing off on a course above the sea" style="object-position:24% 50%">
         <div class="card__body"><h3>Golf</h3><span class="card__more">Learn More</span></div>
@@ -453,7 +457,7 @@
         <template><div class="pop__copy"><h3>Beauty &amp; Relaxation</h3><p>Enhancing the tranquil atmosphere created by Head over Hills’ views are our in-house massage offerings. Should you be interested, please inform our staff. We will gladly schedule a convenient time for your treatment.</p></div></template>
       </article>
       <article class="card card--tall reveal" data-pop>
-        <img src="img/sp-stay.jpg" width="1170" height="735" loading="lazy" alt="Loungers on the deck looking out to sea">
+        <img src="img/sp-stay.webp" width="1170" height="735" loading="lazy" alt="Loungers on the deck looking out to sea">
         <div class="card__body"><h3>Treatments</h3><span class="card__more">Learn More</span></div>
         <template><div class="pop__copy"><h3>Treatments</h3>
           <p>Situated in the heart of our beautiful hotel, we introduce to you, our brand new treatment room with our very own in-house Somatologist.</p>
@@ -474,7 +478,7 @@
   </div>
 </section>
 
-<!-- * AWARDS (reviewed 2026-11-18) -->
+<!-- AWARDS -->
 <section class="awards" id="awards" aria-labelledby="awTitle">
   <header class="head">
     <h2 id="awTitle" data-split>Award-Winning Excellence</h2>
@@ -488,48 +492,48 @@
   </figure>
 </section>
 
-<!-- * PHOTO ALBUM (reviewed 2026-11-18) -->
+<!-- PHOTO ALBUM -->
 <section class="album" id="gallery" aria-labelledby="alTitle">
   <header class="head">
     <h2 id="alTitle" data-split>Photo Album</h2>
   </header>
   <div class="album__grid is-collapsed" id="albumGrid">
-    <button type="button" class="album__item album__item--wide reveal"><img src="img/aerial/p5351.jpg" width="2400" height="1600" loading="lazy" alt="The houses of the Heads above the cliffs, from the air"></button>
-    <button type="button" class="album__item reveal"><img src="img/aerial/p5333.jpg" width="2400" height="1600" loading="lazy" alt="Head over Hills among the trees on the Heads"></button>
-    <button type="button" class="album__item reveal"><img src="img/aerial/p5339.jpg" width="2400" height="1600" loading="lazy" alt="Head over Hills on the cliff, from the air"></button>
-    <button type="button" class="album__item reveal"><img src="img/aerial/p5341.jpg" width="1600" height="2400" loading="lazy" alt="The cliffs below Head over Hills"></button>
-    <button type="button" class="album__item album__item--wide reveal"><img src="img/aerial/p5368.jpg" width="2400" height="1600" loading="lazy" alt="The Knysna Heads coastline from the air"></button>
-    <button type="button" class="album__item reveal"><img src="img/aerial/p5363.jpg" width="2400" height="1600" loading="lazy" alt="The Heads from the air"></button>
-    <button type="button" class="album__item reveal"><img src="img/aerial/p5377.jpg" width="2400" height="1600" loading="lazy" alt="The coast below the Heads"></button>
-    <button type="button" class="album__item reveal"><img src="img/aerial/p7448.jpg" width="1600" height="2400" loading="lazy" alt="Head over Hills on the cliff edge"></button>
-    <button type="button" class="album__item reveal"><img src="img/aerial/p7461.jpg" width="2400" height="1600" loading="lazy" alt="Looking out over the cliffs and the sea"></button>
-    <button type="button" class="album__item reveal"><img src="img/new/hoh22.jpg" width="2400" height="1599" loading="lazy" alt="A bright suite opening onto the balcony"></button>
-    <button type="button" class="album__item reveal"><img src="img/new/hoh23.jpg" width="2400" height="1599" loading="lazy" alt="A suite with a view of the Heads"></button>
-    <button type="button" class="album__item reveal"><img src="img/new/hoh19.jpg" width="2400" height="1599" loading="lazy" alt="Red wine being poured on the terrace above the sea"></button>
-    <button type="button" class="album__item album__item--wide reveal"><img src="img/new/hoh30.jpg" width="2400" height="1599" loading="lazy" alt="The terrace above the ocean in the late afternoon"></button>
-    <button type="button" class="album__item reveal"><img src="img/new/hoh25.jpg" width="2400" height="1599" loading="lazy" alt="A suite with sliding doors to the balcony"></button>
-    <button type="button" class="album__item reveal"><img src="img/new/hoh26.jpg" width="2400" height="1599" loading="lazy" alt="A suite looking out to the ocean"></button>
-    <button type="button" class="album__item reveal"><img src="img/new/hoh24.jpg" width="2400" height="1599" loading="lazy" alt="A place setting with a view of the cliffs"></button>
-    <button type="button" class="album__item reveal"><img src="img/new/hoh29.jpg" width="2400" height="1599" loading="lazy" alt="A bed facing the window and the Heads"></button>
-    <button type="button" class="album__item reveal"><img src="img/food/food10.jpg" width="1080" height="1350" loading="lazy" alt="A warm pudding with custard and ice cream"></button>
-    <button type="button" class="album__item reveal"><img src="img/new/hoh27.jpg" width="2400" height="1599" loading="lazy" alt="A place setting on the terrace"></button>
-    <button type="button" class="album__item reveal"><img src="img/food/food11.jpg" width="1080" height="1350" loading="lazy" alt="A chocolate fondant with ice cream and a cappuccino"></button>
-    <button type="button" class="album__item reveal"><img src="img/food/food8.jpg" width="1080" height="1350" loading="lazy" alt="A lamb shank with roast vegetables and a glass of red wine"></button>
+    <button type="button" class="album__item album__item--wide reveal"><img src="img/aerial/p5351.webp" width="2400" height="1600" loading="lazy" alt="The houses of the Heads above the cliffs, from the air"></button>
+    <button type="button" class="album__item reveal"><img src="img/aerial/p5333.webp" width="2400" height="1600" loading="lazy" alt="Head over Hills among the trees on the Heads"></button>
+    <button type="button" class="album__item reveal"><img src="img/aerial/p5339.webp" width="2400" height="1600" loading="lazy" alt="Head over Hills on the cliff, from the air"></button>
+    <button type="button" class="album__item reveal"><img src="img/aerial/p5341.webp" width="1600" height="2400" loading="lazy" alt="The cliffs below Head over Hills"></button>
+    <button type="button" class="album__item album__item--wide reveal"><img src="img/aerial/p5368.webp" width="2400" height="1600" loading="lazy" alt="The Knysna Heads coastline from the air"></button>
+    <button type="button" class="album__item reveal"><img src="img/aerial/p5363.webp" width="2400" height="1600" loading="lazy" alt="The Heads from the air"></button>
+    <button type="button" class="album__item reveal"><img src="img/aerial/p5377.webp" width="2400" height="1600" loading="lazy" alt="The coast below the Heads"></button>
+    <button type="button" class="album__item reveal"><img src="img/aerial/p7448.webp" width="1600" height="2400" loading="lazy" alt="Head over Hills on the cliff edge"></button>
+    <button type="button" class="album__item reveal"><img src="img/aerial/p7461.webp" width="2400" height="1600" loading="lazy" alt="Looking out over the cliffs and the sea"></button>
+    <button type="button" class="album__item reveal"><img src="img/new/hoh22.webp" width="2400" height="1599" loading="lazy" alt="A bright suite opening onto the balcony"></button>
+    <button type="button" class="album__item reveal"><img src="img/new/hoh23.webp" width="2400" height="1599" loading="lazy" alt="A suite with a view of the Heads"></button>
+    <button type="button" class="album__item reveal"><img src="img/new/hoh19.webp" width="2400" height="1599" loading="lazy" alt="Red wine being poured on the terrace above the sea"></button>
+    <button type="button" class="album__item album__item--wide reveal"><img src="img/new/hoh30.webp" width="2400" height="1599" loading="lazy" alt="The terrace above the ocean in the late afternoon"></button>
+    <button type="button" class="album__item reveal"><img src="img/new/hoh25.webp" width="2400" height="1599" loading="lazy" alt="A suite with sliding doors to the balcony"></button>
+    <button type="button" class="album__item reveal"><img src="img/new/hoh26.webp" width="2400" height="1599" loading="lazy" alt="A suite looking out to the ocean"></button>
+    <button type="button" class="album__item reveal"><img src="img/new/hoh24.webp" width="2400" height="1599" loading="lazy" alt="A place setting with a view of the cliffs"></button>
+    <button type="button" class="album__item reveal"><img src="img/new/hoh29.webp" width="2400" height="1599" loading="lazy" alt="A bed facing the window and the Heads"></button>
+    <button type="button" class="album__item reveal"><img src="img/food/food10.webp" width="1080" height="1350" loading="lazy" alt="A warm pudding with custard and ice cream"></button>
+    <button type="button" class="album__item reveal"><img src="img/new/hoh27.webp" width="2400" height="1599" loading="lazy" alt="A place setting on the terrace"></button>
+    <button type="button" class="album__item reveal"><img src="img/food/food11.webp" width="1080" height="1350" loading="lazy" alt="A chocolate fondant with ice cream and a cappuccino"></button>
+    <button type="button" class="album__item reveal"><img src="img/food/food8.webp" width="1080" height="1350" loading="lazy" alt="A lamb shank with roast vegetables and a glass of red wine"></button>
     <button type="button" class="album__item reveal"><img src="img/album-2.webp" width="640" height="427" loading="lazy" alt="The view across the deck to the ocean"></button>
     <button type="button" class="album__item reveal"><img src="img/album-3.webp" width="600" height="800" loading="lazy" alt="A Hästens bed made up with blue check linen"></button>
     <button type="button" class="album__item reveal"><img src="img/album-6.webp" width="1080" height="931" loading="lazy" alt="The dining room with its wall of photographs"></button>
-    <button type="button" class="album__item album__item--wide reveal"><img src="img/food/food12.jpg" width="821" height="1024" loading="lazy" alt="Breakfast on the terrace looking out to the Knysna Heads"></button>
+    <button type="button" class="album__item album__item--wide reveal"><img src="img/food/food12.webp" width="821" height="1024" loading="lazy" alt="Breakfast on the terrace looking out to the Knysna Heads"></button>
     <button type="button" class="album__item reveal"><img src="img/album-12.webp" width="768" height="576" loading="lazy" alt="A Hästens bed on the deck above the ocean"></button>
-    <button type="button" class="album__item album__item--wide reveal"><img src="img/album-8.webp" width="1170" height="735" loading="lazy" alt="Wine glasses set at a table"></button>
-    <button type="button" class="album__item reveal"><img src="img/food/food9.jpg" width="1080" height="1350" loading="lazy" alt="Line fish with lemon, roast vegetables and white wine"></button>
+    <button type="button" class="album__item album__item--wide reveal"><img src="img/sp-weddings2.webp" width="1170" height="735" loading="lazy" alt="Wine glasses set at a table"></button>
+    <button type="button" class="album__item reveal"><img src="img/food/food9.webp" width="1080" height="1350" loading="lazy" alt="Line fish with lemon, roast vegetables and white wine"></button>
     <button type="button" class="album__item reveal"><img src="img/album-4.webp" width="640" height="360" loading="lazy" alt="A bedroom opening onto the balcony"></button>
-    <button type="button" class="album__item reveal"><img src="img/album-9.webp" width="640" height="360" loading="lazy" alt="The deck in the morning mist"></button>
+    <button type="button" class="album__item reveal"><img src="img/sp-laser2.webp" width="640" height="360" loading="lazy" alt="The deck in the morning mist"></button>
     <button type="button" class="album__item reveal"><img src="img/album-5.webp" width="640" height="482" loading="lazy" alt="A Hästens bed with the sea behind it"></button>
   </div>
   <div class="album__more"><button class="btn btn--ghost" type="button" id="albumMore" aria-controls="albumGrid" aria-expanded="false">View More Images</button></div>
 </section>
 
-<!-- * FAQ (reviewed 2026-11-18) -->
+<!-- FAQ -->
 <section class="faq" id="faq" aria-labelledby="faqTitle">
   <figure class="faq__photo reveal"><img src="img/rooms/whale-4.webp" width="1920" height="1080" loading="lazy" alt="Looking out from a suite to the ocean"></figure>
   <div class="faq__list">
@@ -546,7 +550,7 @@
   </div>
 </section>
 
-<!-- * CONTACT (reviewed 2026-11-18) -->
+<!-- CONTACT -->
 <section class="contactwrap" id="contact" aria-labelledby="coTitle">
 <figure class="contact__photo">
   <img src="img/contact-sunset.webp" alt="Sunset over the Knysna Heads from the deck at Head over Hills" width="1920" height="823" loading="lazy">
@@ -597,7 +601,7 @@
 
 <a class="wa" href="https://wa.me/27729058020" target="_blank" rel="noopener" aria-label="WhatsApp Head over Hills"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2zm0 18.2a8.2 8.2 0 0 1-4.2-1.1l-.3-.2-3 .8.8-2.9-.2-.3A8.2 8.2 0 1 1 12 20.2zm4.5-6.1c-.2-.1-1.5-.7-1.7-.8-.2-.1-.4-.1-.6.1l-.8 1c-.1.2-.3.2-.5.1a6.7 6.7 0 0 1-3.3-2.9c-.3-.4.3-.4.8-1.3.1-.2 0-.3 0-.4l-.8-1.8c-.2-.5-.4-.4-.6-.4h-.5a1 1 0 0 0-.7.3 3 3 0 0 0-.9 2.2 5.1 5.1 0 0 0 1.1 2.7 11.7 11.7 0 0 0 4.5 4c1.7.7 2.3.8 3.2.6a2.7 2.7 0 0 0 1.8-1.3 2.2 2.2 0 0 0 .2-1.3c-.1-.1-.2-.2-.4-.3z"/></svg></a>
 
-<!-- * Pop-up: filled from the clicked card's template (reviewed 2026-11-18) -->
+<!-- Pop-up: filled from the clicked card's template -->
 <dialog class="pop" id="pop" aria-labelledby="popTitle">
   <div class="pop__wrap">
     <div class="pop__gallery">
@@ -610,8 +614,7 @@
   <button class="pop__close" id="popClose" type="button" aria-label="Close"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 5l14 14M19 5L5 19"/></svg></button>
 </dialog>
 
-<!-- * COOKIE PREFERENCES (reviewed 2026-11-19) -->
-<!-- * COOKIE POLICY (reviewed 2026-11-19) -->
+<!-- COOKIE POLICY -->
 <dialog class="pol" id="pol" aria-labelledby="polTitle" data-lenis-prevent>
   <button class="pop__close" type="button" data-ck="polclose" aria-label="Close Cookie Policy"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 5l14 14M19 5L5 19"/></svg></button>
   <div class="pol__body">
@@ -631,7 +634,7 @@
   </div>
 </dialog>
 
-<!-- * Photo album lightbox (reviewed 2026-11-18) -->
+<!-- Photo album lightbox -->
 <dialog class="lb" id="lb" aria-label="Photo Album">
   <img id="lbImg" alt="">
   <button class="pop__arrow pop__arrow--prev" id="lbPrev" type="button" aria-label="Previous photo"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M15 5l-7 7 7 7"/></svg></button>

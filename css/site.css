@@ -1,12 +1,11 @@
-/* * Whole file reviewed 2026-11-18. A * at the start of a comment marks a section already read.
-   Head over Hills microsite, Brand Guide V2 (Nov 2026).
+/* Head over Hills microsite, Brand Guide V2 (Nov 2026).
    Colours, type and UI rules follow the guide: flat rectangular buttons, square cards,
    8-point spacing, Lagoon Mist as a sparing accent, Wine Cellar Red only in the cellar. */
 
-@font-face{font-family:"Abask";src:url(../fonts/Abask-Regular.woff) format("woff");font-weight:400;font-display:swap}
-@font-face{font-family:"Century Gothic HoH";src:url(../fonts/centurygothic.ttf) format("truetype");font-weight:400;font-display:swap}
-@font-face{font-family:"Century Gothic HoH";src:url(../fonts/centurygothic_bold.ttf) format("truetype");font-weight:700;font-display:swap}
-@font-face{font-family:"Adam";src:url(../fonts/Adam.otf) format("opentype");font-weight:400;font-display:swap}
+@font-face{font-family:"Abask";src:url(../fonts/Abask-Regular.woff2) format("woff2");font-weight:400;font-display:swap}
+@font-face{font-family:"Century Gothic HoH";src:url(../fonts/centurygothic.woff2) format("woff2");font-weight:400;font-display:swap}
+@font-face{font-family:"Century Gothic HoH";src:url(../fonts/centurygothic_bold.woff2) format("woff2");font-weight:700;font-display:swap}
+@font-face{font-family:"Adam";src:url(../fonts/Adam.woff2) format("woff2");font-weight:400;font-display:swap}
 
 :root{
   --midnight:#10102D;
@@ -23,13 +22,15 @@
   --sg:clamp(96px,12vw,192px);        /* page-level section gap (8-point rhythm) */
   --max:1440px;
   --ease:cubic-bezier(.22,1,.36,1);
+  --ease-io:cubic-bezier(.76,0,.24,1);
+  --ease-out:cubic-bezier(.16,1,.3,1);
 }
 
 *,*::before,*::after{box-sizing:border-box}
 html{-webkit-text-size-adjust:100%}
 html.lenis,html.lenis body{height:auto}
-.lenis.lenis-smooth{scroll-behavior:auto!important}
-.lenis.lenis-stopped{overflow:hidden}
+.lenis:not(.lenis-autoToggle).lenis-stopped{overflow:clip}
+.lenis [data-lenis-prevent]{overscroll-behavior:contain}
 body{margin:0;background:var(--midnight);color:var(--shell);font:400 16px/1.7 var(--ui);overflow-x:hidden}
 img{display:block;max-width:100%}
 a{color:inherit}
@@ -40,7 +41,7 @@ button{font:inherit;color:inherit}
 .sr-only{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
 .mist{color:var(--mist)}
 
-/* * ---------- buttons: flat, compact, rectangular ---------- (reviewed 2026-11-18) */
+/* ---------- buttons: flat, compact, rectangular ---------- */
 .btn{display:inline-flex;align-items:center;justify-content:center;min-height:48px;padding:0 24px;border:1px solid transparent;border-radius:0;
   font:700 12px/1 var(--ui);letter-spacing:.14em;text-transform:uppercase;text-decoration:none;cursor:pointer;
   transition:background-color .35s var(--ease),color .35s var(--ease),border-color .35s var(--ease)}
@@ -55,13 +56,13 @@ button{font:inherit;color:inherit}
 }
 .btns{display:flex;flex-wrap:wrap;gap:16px;margin-top:32px}
 
-/* * ---------- nav ---------- (reviewed 2026-11-18) */
+/* ---------- nav ---------- */
 .nav{position:fixed;inset:0 0 auto;z-index:50;display:flex;align-items:center;gap:32px;height:80px;padding:0 var(--gut);
   transition:background-color .5s var(--ease),height .5s var(--ease)}
 .nav.is-solid{background:rgba(16,16,45,.94);height:68px}
 .nav__logo img{height:40px;width:auto}
-.nav__logo{opacity:0;transition:opacity .5s var(--ease)}
-.nav.is-solid .nav__logo,.no-motion .nav__logo{opacity:1}
+.nav__logo{opacity:0;visibility:hidden;transition:opacity .5s var(--ease),visibility 0s linear .5s}
+.nav.is-solid .nav__logo,.no-motion .nav__logo{opacity:1;visibility:visible;transition-delay:0s}
 .nav__links{display:flex;gap:32px;margin-left:auto}
 .nav__links a{font:400 13px/1 var(--ui);letter-spacing:.12em;text-transform:uppercase;text-decoration:none;color:var(--white);opacity:.85;padding:16px 0;position:relative}
 .nav__links a::after{content:"";position:absolute;left:0;right:0;bottom:4px;height:1px;background:var(--mist);transform:scaleX(0);transform-origin:left;transition:transform .4s var(--ease)}
@@ -74,7 +75,6 @@ button{font:inherit;color:inherit}
 .nav__burger[aria-expanded="true"] span:last-child{transform:translateY(-4.5px) rotate(-45deg)}
 /* v17: mobile menu copied from the Okutala staging site: the panel wipes down from the top, the links rise in one by one,
    Book Now fades in last; closing wipes it back up. Head over Hills colours and fonts. */
-:root{--ease-io:cubic-bezier(.76,0,.24,1);--ease-out:cubic-bezier(.16,1,.3,1)}
 .menu{position:fixed;inset:0;z-index:45;background:var(--midnight);display:flex;flex-direction:column;justify-content:center;align-items:flex-start;gap:0;padding:120px var(--gut) 64px;
   clip-path:inset(0 0 100%);visibility:hidden;transition:clip-path 1s var(--ease-io),visibility 0s linear 1s}
 .menu nav{display:flex;flex-direction:column;gap:0}
@@ -88,10 +88,10 @@ button{font:inherit;color:inherit}
 .menu-open .menu nav a:nth-child(5){transition-delay:.45s}.menu-open .menu nav a:nth-child(6){transition-delay:.5s}
 .menu-open .menu .btn{opacity:1}
 .menu-open .nav,.menu-closing .nav{background:transparent!important}
-.menu-open .nav__logo,.menu-closing .nav__logo{opacity:1!important}
+.menu-open .nav__logo,.menu-closing .nav__logo{opacity:1!important;visibility:visible!important}
 .menu-open{overflow:hidden}
 
-/* * ---------- hero ---------- (reviewed 2026-11-18) */
+/* ---------- hero ---------- */
 .hero{position:relative;height:100vh;height:100svh;min-height:560px;overflow:hidden;display:grid;place-items:center;text-align:center}
 .hero__media{position:absolute;inset:0}
 .hero__img{width:100%;height:100%;object-fit:cover;object-position:50% 60%}
@@ -101,7 +101,7 @@ button{font:inherit;color:inherit}
 .hero__line{margin:40px 0 0;font:400 clamp(40px,6.4vw,104px)/1.02 var(--display);color:var(--white);max-width:14ch}
 .hero__btns{display:flex;flex-wrap:wrap;justify-content:center;gap:16px;margin-top:40px}
 
-/* * ---------- shared heads and statements ---------- (reviewed 2026-11-18) */
+/* ---------- shared heads and statements ---------- */
 .head{max-width:var(--max);margin:0 auto 64px;padding:0 var(--gut);text-align:center}
 .head h2,.exp__title{font:400 clamp(44px,6vw,96px)/1.04 var(--display);color:var(--white)}
 .head__sub{margin:24px auto 0;max-width:46ch;font-size:clamp(16px,1.3vw,19px);color:var(--shell)}
@@ -110,35 +110,35 @@ button{font:inherit;color:inherit}
 .rooms .head__sub{max-width:none}  /* one line on desktop (v8) */
 .statement{margin:0 auto;max-width:18ch;font:400 clamp(40px,5.6vw,92px)/1.08 var(--display);color:var(--white);text-align:center}
 .statement--sm{font-size:clamp(40px,5vw,80px);text-align:left;margin:0 0 40px}
-.stars{color:var(--mist);letter-spacing:.3em;font-size:14px;margin:24px 0 0}
+.stars{display:flex;gap:9px;color:var(--mist);margin:24px 0 0}
+.stars svg{width:14px;height:14px;fill:currentColor}
 [data-split] .w{display:inline-block;will-change:transform}
 
-/* * ---------- about ---------- (reviewed 2026-11-18) */
+/* ---------- about ---------- */
 .about{padding:var(--sg) 0 0}
 .about__grid{max-width:var(--max);margin:96px auto 0;padding:0 var(--gut);display:grid;grid-template-columns:minmax(0,7fr) minmax(0,5fr);gap:clamp(32px,6vw,96px);align-items:center}
 .about__photo{margin:0;aspect-ratio:1170/735;overflow:hidden;max-width:1170px}
 .about__photo img{width:100%;height:100%;object-fit:cover}
 .about__copy h3{font:400 clamp(28px,2.6vw,40px)/1.15 var(--display);color:var(--white);margin-bottom:24px}
 
-/* * ---------- cards ---------- (reviewed 2026-11-18) */
+/* ---------- cards ---------- */
 .specials{padding:var(--sg) 0 0}
 .cards{max-width:var(--max);margin:0 auto;padding:0 var(--gut);display:grid;gap:16px}
 .cards--4{grid-template-columns:repeat(4,minmax(0,1fr))}
-.cards--5{grid-template-columns:repeat(5,minmax(0,1fr))}
-.card,.room,.panel{position:relative;overflow:hidden;cursor:pointer;background:var(--midnight);isolation:isolate}
+.card,.room{position:relative;overflow:hidden;cursor:pointer;background:var(--midnight);isolation:isolate}
 .card{aspect-ratio:1/1}
 .card--tall{aspect-ratio:4/5}
-.card img,.room img,.panel img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;transition:transform 1.2s var(--ease)}
-.card::after,.room::after,.panel::after{content:"";position:absolute;inset:0;z-index:1;background:linear-gradient(180deg,rgba(16,16,45,0) 40%,rgba(16,16,45,.88) 100%);transition:opacity .6s var(--ease)}
-.card__body,.room__body,.panel__body{position:absolute;left:0;right:0;bottom:0;z-index:2;padding:24px}
+.card img,.room img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;transition:transform 1.2s var(--ease)}
+.card::after,.room::after{content:"";position:absolute;inset:0;z-index:1;background:linear-gradient(180deg,rgba(16,16,45,0) 40%,rgba(16,16,45,.88) 100%);transition:opacity .6s var(--ease)}
+.card__body,.room__body{position:absolute;left:0;right:0;bottom:0;z-index:2;padding:24px}
 .card h3{font:400 clamp(22px,1.7vw,28px)/1.15 var(--display);color:var(--white)}
 .card__more{display:inline-block;margin-top:16px;font:700 12px/1 var(--ui);letter-spacing:.14em;text-transform:uppercase;color:var(--mist);padding-bottom:4px;border-bottom:1px solid currentColor}
 @media (hover:hover){
-  .card:hover img,.room:hover img,.panel:hover img{transform:scale(1.04)}
+  .card:hover img,.room:hover img{transform:scale(1.04)}
 }
-.card:focus-visible,.room:focus-visible,.panel:focus-visible{outline-offset:-3px}
+.card:focus-visible,.room:focus-visible{outline-offset:-3px}
 
-/* * ---------- Hästens scene ---------- (reviewed 2026-11-18) */
+/* ---------- Hästens scene ---------- */
 .hastens{position:relative;margin-top:var(--sg)}
 .hastens__pin{position:relative;height:100vh;height:100svh;min-height:600px;overflow:hidden;display:grid;place-items:center}
 .hastens__frame{position:absolute;inset:0;clip-path:inset(12% 18% 12% 18%);will-change:clip-path}
@@ -153,7 +153,7 @@ button{font:inherit;color:inherit}
 .no-motion .hastens__frame img{transform:none}
 .no-motion .hastens__shade,.no-motion .hastens__copy{opacity:1}
 
-/* * ---------- place: four full-screen photos, one guide sentence each ---------- (reviewed 2026-11-18) */
+/* ---------- place: four full-screen photos, one guide sentence each ---------- */
 .place{margin-top:var(--sg)}
 .place__step{position:relative;height:100vh;height:100svh;min-height:560px;overflow:hidden;background:var(--midnight)}
 .place__step img{width:100%;height:100%;object-fit:cover}
@@ -164,9 +164,9 @@ button{font:inherit;color:inherit}
 .place.is-pinned .place__step:first-child{opacity:1}
 
 /* Hästens photo row: scrolls sideways on every screen */
-.strip.strip--scroll{display:flex;overflow-x:auto;overflow-y:hidden;scroll-snap-type:none;overscroll-behavior-x:contain;scrollbar-width:none;margin-top:16px}
+.strip.strip--scroll{display:flex;overflow-x:auto;overflow-y:hidden;overscroll-behavior-x:contain;scrollbar-width:none;margin-top:16px}
 .strip--scroll::-webkit-scrollbar{display:none}
-.strip.strip--scroll img{flex:0 0 calc((min(100vw,var(--max)) - 2 * var(--gut) - 48px) / 4);max-width:480px;min-width:0;scroll-snap-align:start}
+.strip.strip--scroll img{flex:0 0 calc((min(100vw,var(--max)) - 2 * var(--gut) - 48px) / 4);max-width:480px;min-width:0}
 .strip img,.cellar__strip img{cursor:zoom-in}
 .rowwrap{position:relative;max-width:var(--max);margin:0 auto}
 .rowwrap .swipe>*{translate:var(--sub,0px) 0}  /* v21: sub-pixel drift */
@@ -174,21 +174,21 @@ button{font:inherit;color:inherit}
 .rowwrap .pop__arrow--prev{left:calc(var(--gut) + 12px)}.rowwrap .pop__arrow--next{right:calc(var(--gut) + 12px)}
 .rowwrap .pop__arrow[disabled]{opacity:0;pointer-events:none}
 
-/* * ---------- rooms ---------- (reviewed 2026-11-18) */
+/* ---------- rooms ---------- */
 .rooms{padding:var(--sg) 0 0}
 .rooms .head{margin-bottom:48px}
 /* slow drifting carousel: native sideways scroll, JS moves it, hover or touch hands control back */
-.rooms__track{display:flex;gap:16px;padding:0 var(--gut);overflow-x:auto;overflow-y:hidden;scrollbar-width:none;scroll-snap-type:none!important;overscroll-behavior-x:contain}
+.rooms__track{display:flex;gap:16px;padding:0 var(--gut);overflow-x:auto;overflow-y:hidden;scrollbar-width:none;overscroll-behavior-x:contain}
 .rooms__track::-webkit-scrollbar{display:none}
 .rooms .rowwrap{max-width:none}
 .room{flex:0 0 auto;width:clamp(320px,46vw,820px);aspect-ratio:16/10}
 .room h3{font:400 clamp(26px,2.4vw,40px)/1.1 var(--display);color:var(--white)}
 .room__body{padding:32px}
 
-/* * ---------- quote ---------- (reviewed 2026-11-18) */
+/* ---------- quote ---------- */
 .quote{padding:var(--sg) var(--gut) 0}
 
-/* * ---------- moments ---------- (reviewed 2026-11-18) */
+/* ---------- moments ---------- */
 .moments{padding:var(--sg) 0 0}
 .split{max-width:var(--max);margin:0 auto;padding:0 var(--gut);display:grid;grid-template-columns:minmax(0,7fr) minmax(0,5fr);gap:clamp(32px,6vw,96px);align-items:center}
 .split__photo{margin:0;aspect-ratio:1170/735;overflow:hidden;max-width:1170px}
@@ -211,17 +211,12 @@ button{font:inherit;color:inherit}
 .exp{margin-top:var(--sg)}
 .exp .head{margin-bottom:48px}
 /* v20: all seven Experiences cards (incl. Treatments and Weddings) in one sideways row, four in view on desktop */
-.cards.cards--exp{display:flex;overflow-x:auto;overflow-y:hidden;scroll-snap-type:none;overscroll-behavior-x:contain;scrollbar-width:none}
+.cards.cards--exp{display:flex;overflow-x:auto;overflow-y:hidden;overscroll-behavior-x:contain;scrollbar-width:none}
 .cards--exp::-webkit-scrollbar{display:none}
 .cards--exp>.card{flex:0 0 calc((min(100vw,var(--max)) - 2 * var(--gut) - 48px) / 4);max-width:480px;min-width:0}
 
-.duo{max-width:var(--max);margin:var(--sg) auto 0;padding:0 var(--gut);display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px}
-.panel{aspect-ratio:4/3;max-height:640px}
-.panel__body{padding:32px;max-width:560px}
-.panel h3{font:400 clamp(32px,3vw,48px)/1.08 var(--display);color:var(--white);margin-bottom:16px}
-.panel p{color:var(--shell)}
 
-/* * ---------- awards ---------- (reviewed 2026-11-18) */
+/* ---------- awards ---------- */
 /* Shell + Slate = balance (guide): awards sit on a calm Slate field */
 /* v16: Slate fields dissolve in and out of Midnight instead of starting on a hard edge */
 .awards,.faq{position:relative;isolation:isolate}
@@ -232,7 +227,7 @@ button{font:inherit;color:inherit}
 .awards__card{margin:0 auto;max-width:1200px;padding:0 var(--gut)}
 .awards__card img{width:100%;height:auto;background:#fff}
 
-/* * ---------- album ---------- (reviewed 2026-11-18) */
+/* ---------- album ---------- */
 .album{padding:var(--sg) 0 0}
 .album__grid{max-width:var(--max);margin:0 auto;padding:0 var(--gut);display:grid;grid-template-columns:repeat(4,minmax(0,1fr));grid-auto-rows:clamp(180px,18vw,300px);grid-auto-flow:dense;gap:16px}
 .album__item{position:relative;padding:0;border:0;background:var(--midnight);overflow:hidden;cursor:zoom-in}
@@ -246,7 +241,7 @@ button{font:inherit;color:inherit}
 .album__more{display:flex;justify-content:center;margin-top:48px;padding:0 var(--gut)}
 .album__more[hidden]{display:none}
 
-/* * ---------- faq ---------- (reviewed 2026-11-18) */
+/* ---------- faq ---------- */
 .faq{max-width:var(--max);margin:var(--sg) auto 0;padding:var(--sg) var(--gut);display:grid;grid-template-columns:minmax(0,5fr) minmax(0,7fr);gap:clamp(32px,6vw,96px);align-items:start}
 .faq__photo{margin:0;position:sticky;top:96px;aspect-ratio:4/5;overflow:hidden}
 .faq__photo img{width:100%;height:100%;object-fit:cover}
@@ -259,7 +254,7 @@ button{font:inherit;color:inherit}
 .faq details[open] summary::after{transform:rotate(-135deg);margin-top:14px}
 .faq details p{padding:0 0 24px;margin:0;max-width:60ch}
 
-/* * ---------- contact ---------- (reviewed 2026-11-18) */
+/* ---------- contact ---------- */
 /* v9: sunset photo leads the section, form panel rises over its lower edge */
 .contactwrap{--lap:clamp(120px,14vw,240px);margin-top:calc(var(--sg) * -1 + 96px);position:relative} /* v21: the sunset rises out of the FAQ's Slate fade instead of after a band of empty Midnight */
 .contact__photo{position:relative;margin:0 auto;max-width:1920px;height:min(56vw,86vh,823px);min-height:420px;overflow:hidden}
@@ -291,7 +286,7 @@ button{font:inherit;color:inherit}
 .form.is-flash input,.form.is-flash textarea{animation:flash 1.2s var(--ease)}
 @keyframes flash{0%,100%{border-bottom-color:rgba(204,199,196,.35)}30%{border-bottom-color:var(--mist)}}
 
-/* * ---------- footer ---------- (reviewed 2026-11-18) */
+/* ---------- footer ---------- */
 .foot{border-top:1px solid rgba(204,199,196,.18);padding:64px var(--gut) 96px;text-align:center;display:flex;flex-direction:column;align-items:center}
 .foot__emblem{width:56px;height:auto;margin-bottom:24px}
 .foot__logo{width:220px;height:auto;margin-bottom:24px}
@@ -299,12 +294,12 @@ button{font:inherit;color:inherit}
 .foot a{text-decoration:none}
 .foot__small{font-size:13px;opacity:.75;max-width:60ch}
 
-/* * ---------- WhatsApp ---------- (reviewed 2026-11-18) */
+/* ---------- WhatsApp ---------- */
 .wa{position:fixed;right:24px;bottom:24px;z-index:40;width:56px;height:56px;display:grid;place-items:center;border-radius:50%;background:var(--blue);color:var(--white);box-shadow:0 6px 20px rgba(16,16,45,.18);transition:transform .5s var(--ease),box-shadow .5s var(--ease)}
 @media (hover:hover){.wa:hover{transform:translateY(-2px);box-shadow:0 10px 28px rgba(16,16,45,.24)}}
 .wa svg{width:28px;height:28px;fill:currentColor}
 
-/* * ---------- pop-up ---------- (reviewed 2026-11-18) */
+/* ---------- pop-up ---------- */
 dialog{padding:0;border:0;max-width:none;max-height:none}
 .pop{width:min(1760px,calc(100vw - 64px));height:min(1120px,calc(100vh - 48px));background:var(--midnight);color:var(--shell);overflow:hidden;outline:1px solid rgba(204,199,196,.12)}
 .pop::backdrop,.lb::backdrop{background:rgba(16,16,45,.9);-webkit-backdrop-filter:blur(8px);backdrop-filter:blur(8px)}
@@ -355,22 +350,21 @@ dialog{padding:0;border:0;max-width:none;max-height:none}
 .lb[open]{display:grid}
 .lb img{max-width:calc(100vw - 144px);max-height:calc(100vh - 96px);width:auto;height:auto}
 
-/* * ---------- reveal (JS adds .is-in; no JS shows everything) ---------- (reviewed 2026-11-18) */
+/* ---------- reveal (JS adds .is-in; no JS shows everything) ---------- */
 .js .reveal{opacity:0;transform:translateY(32px);transition:opacity 1s var(--ease),transform 1s var(--ease)}
 .js .reveal.is-in{opacity:1;transform:none}
 .no-motion .reveal{opacity:1!important;transform:none!important}
 
-/* * ---------- tablet ---------- (reviewed 2026-11-18) */
+/* ---------- tablet ---------- */
 @media (max-width:1100px){
   .nav__links,.nav__book{display:none}
   .nav__burger{display:block}
   .cards--4{grid-template-columns:repeat(2,minmax(0,1fr))}
-  .cards--5{grid-template-columns:repeat(3,minmax(0,1fr))}
   .cards--exp>.card{flex-basis:calc((100vw - 2 * var(--gut) - 32px) / 3)}
   .room{width:min(70vw,760px)}
 }
 
-/* * ---------- phone (after desktop rules) ---------- (reviewed 2026-11-18) */
+/* ---------- phone (after desktop rules) ---------- */
 @media (max-width:760px){
   body{font-size:15px}
   .nav{height:64px;gap:16px}.nav.is-solid{height:60px}
@@ -391,9 +385,9 @@ dialog{padding:0;border:0;max-width:none;max-height:none}
   .about__grid{padding:0;margin-top:48px}
   /* swipe rows: one shared left edge, no vertical scroll inside */
   /* v18: no snapping on any row: free glide like Accommodation, not card-by-card jumps */
-  .swipe{display:flex!important;overflow-x:auto;overflow-y:hidden;scroll-snap-type:none;overscroll-behavior-x:contain;scrollbar-width:none;-webkit-overflow-scrolling:touch;padding:0 16px;gap:16px;scroll-padding-left:16px}
+  .swipe{display:flex!important;overflow-x:auto;overflow-y:hidden;overscroll-behavior-x:contain;scrollbar-width:none;padding:0 16px;gap:16px}
   .swipe::-webkit-scrollbar{display:none}
-  .swipe>*{scroll-snap-align:start;flex:0 0 78vw}
+  .swipe>*{flex:0 0 78vw}
   .cards--exp>.card{flex:0 0 78vw;max-width:none}
   .swipe>img{min-width:0;max-width:none}
   .card,.card--tall{aspect-ratio:4/5}
@@ -416,10 +410,6 @@ dialog{padding:0;border:0;max-width:none;max-height:none}
   .rowwrap .pop__arrow{display:none}
   .place__line{left:16px;right:16px;font-size:clamp(36px,11vw,56px)}
   .strip img{flex:0 0 70vw}
-  .duo{grid-template-columns:minmax(0,1fr);padding:0 16px}
-  /* v14: Treatments and Weddings join the Experiences carousel on phones */
-  .panel{aspect-ratio:4/5}
-  .panel__body{padding:24px}
   .album__grid{grid-template-columns:repeat(2,minmax(0,1fr));grid-auto-rows:44vw;padding:0 16px;gap:8px}
   .album__item--wide{grid-column:span 2;grid-row:span 1}
   .contact,.split{padding:0 16px}
@@ -453,7 +443,7 @@ dialog{padding:0;border:0;max-width:none;max-height:none}
   *,*::before,*::after{animation-duration:.01ms!important;transition-duration:.01ms!important}
 }
 
-/* * ---------- privacy: consent panel, preferences, cookie policy, footer legal, form note ---------- (reviewed 2026-11-19) */
+/* ---------- privacy: consent panel, preferences, cookie policy, footer legal, form note ---------- */
 /* consent card: copied from the Conversion Advantage site (small corner card, no overlay, page stays usable), in Head over Hills colours and fonts (v10) */
 .ck{position:fixed;left:40px;bottom:24px;z-index:60;width:min(420px,calc(100vw - 32px));max-height:calc(100dvh - 48px);overflow-y:auto;overscroll-behavior:contain;padding:24px 24px 16px;background:var(--midnight);color:var(--white);border:1px solid rgba(204,199,196,.14);border-radius:20px;box-shadow:0 24px 60px -24px rgba(16,16,45,.7);font:400 14px/1.45 var(--ui);outline:0}
 .ck[hidden]{display:none}
@@ -478,7 +468,6 @@ dialog{padding:0;border:0;max-width:none;max-height:none}
 .ck__row:first-child{border-top:1px solid rgba(204,199,196,.14)}
 .ck__row b{display:block;font-weight:700;font-size:15px;color:var(--white)}
 .ck__row i{display:block;margin-top:2px;font-style:normal;font-size:13px;line-height:1.4;color:rgba(255,255,255,.64)}
-.ck__row--note{grid-template-columns:1fr}
 .ck__on{font-size:12px;color:rgba(255,255,255,.6)}
 .ck__sw{position:relative;flex:none;width:44px;height:26px;padding:0;border:0;border-radius:13px;background:rgba(204,199,196,.2);cursor:pointer;transition:background .3s var(--ease)}
 .ck__sw i{position:absolute;top:3px;left:3px;width:20px;height:20px;border-radius:50%;background:var(--white);transition:transform .3s cubic-bezier(.2,.7,.2,1)}

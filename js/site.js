@@ -1,5 +1,4 @@
-/* * Whole file reviewed 2026-11-18. A * at the start of a comment marks a section already read.
-   Head over Hills microsite. GSAP + ScrollTrigger for scenes, Lenis as the only smooth-scroll engine.
+/* Head over Hills microsite. GSAP + ScrollTrigger for scenes, Lenis as the only smooth-scroll engine.
    Reduced motion: no Lenis, no scrubbed scenes, final states shown at once. */
 (function () {
   'use strict';
@@ -9,7 +8,7 @@
   root.classList.add('js');
   if (reduce || !hasGsap) root.classList.add('no-motion');
 
-  /* * ---------- split headings into words (accessible name kept on the parent) ---------- (reviewed 2026-11-18) */
+  /* ---------- split headings into words (accessible name kept on the parent) ---------- */
   function split(el) {
     if (el.dataset.done) return;
     el.dataset.done = '1';
@@ -31,7 +30,7 @@
     })(el);
   }
 
-  /* * ---------- smooth scroll ---------- (reviewed 2026-11-18) */
+  /* ---------- smooth scroll ---------- */
   var lenis = null;
   if (hasGsap) gsap.registerPlugin(ScrollTrigger);
   if (!reduce && hasGsap && window.Lenis) {
@@ -48,7 +47,7 @@
     else el.scrollIntoView({ behavior: reduce ? 'auto' : 'smooth' });
   }
 
-  /* * ---------- nav ---------- (reviewed 2026-11-18) */
+  /* ---------- nav ---------- */
   var nav = document.getElementById('nav');
   var burger = document.getElementById('burger');
   var menu = document.getElementById('menu');
@@ -70,6 +69,10 @@
     if (open) { var f = menu.querySelector('a'); if (f) setTimeout(function () { f.focus({ preventScroll: true }); }, 300); }
   }
   burger.addEventListener('click', function () { setMenu(!menuIsOpen()); });
+  // v30: the burger is hidden above 1100 px, so close the menu if the screen grows past that while it is open (tablet rotated)
+  var deskMQ = window.matchMedia('(min-width:1101px)');
+  function onDesk() { if (deskMQ.matches && menuIsOpen()) setMenu(false); }
+  if (deskMQ.addEventListener) deskMQ.addEventListener('change', onDesk); else deskMQ.addListener(onDesk);
   document.addEventListener('keydown', function (e) { if (e.key === 'Escape' && menuIsOpen()) { setMenu(false); burger.focus(); } });
 
   document.querySelectorAll('a[href^="#"]').forEach(function (a) {
@@ -85,7 +88,7 @@
     });
   });
 
-  /* * ---------- reveals ---------- (reviewed 2026-11-18) */
+  /* ---------- reveals ---------- */
   var reveals = document.querySelectorAll('.reveal');
   if (reduce || !('IntersectionObserver' in window)) {
     reveals.forEach(function (r) { r.classList.add('is-in'); });
@@ -96,7 +99,7 @@
     reveals.forEach(function (r, i) { r.style.transitionDelay = (i % 4) * 0.08 + 's'; io.observe(r); });
   }
 
-  /* * ---------- motion scenes ---------- (reviewed 2026-11-18) */
+  /* ---------- motion scenes ---------- */
   if (hasGsap && !reduce) {
     document.querySelectorAll('[data-split]').forEach(split);
 
@@ -157,7 +160,7 @@
     if (document.fonts && document.fonts.ready) document.fonts.ready.then(function () { ScrollTrigger.refresh(); });
   }
 
-  /* * ---------- pop-up ---------- (reviewed 2026-11-18) */
+  /* ---------- pop-up ---------- */
   var BOOK = 'https://services.semper.co.za/BookingEngine/full-layout/date-selection?VenueID=17385&ChannelID=1';
   var pop = document.getElementById('pop');
   var slides = document.getElementById('popSlides');
@@ -170,10 +173,10 @@
   slides.addEventListener('scroll', function () {
     var i = Math.round(slides.scrollLeft / Math.max(1, slides.clientWidth));
     Array.prototype.forEach.call(dots.children, function (d, k) { d.classList.toggle('on', k === i); });
+    // v30: fetch the next two photos ahead of the one on screen, so none is seen loading
+    Array.prototype.slice.call(slides.querySelectorAll('img'), i + 1, i + 3).forEach(function (im) { im.loading = 'eager'; });
   }, { passive: true });
 
-  // the single-file build keeps image paths in the page and the pictures in window.__IMG
-  function R(u) { return (window.__IMG && window.__IMG[u]) || u; }
   function imgsFor(src) {
     var j = src.querySelector('.pop-imgs');
     if (j) { try { return JSON.parse(j.textContent); } catch (e) {} }
@@ -189,15 +192,18 @@
     list.forEach(function (u, i) {
       var f = document.createElement('figure');
       var im = document.createElement('img');
-      im.src = R(u); im.alt = i === 0 ? (src.querySelector('img') || {}).alt || '' : '';
+      if (i > 1) im.loading = 'lazy'; // v30: a long gallery (Dining has 18 photos) no longer downloads in one go
+      im.alt = i === 0 ? (src.querySelector('img') || {}).alt || '' : '';
       im.decoding = 'async';
-      var abs = R(u); if (abs.indexOf('data:') !== 0) abs = new URL(abs, document.baseURI).href;
-      f.style.setProperty('--bg', 'url("' + abs + '")');
       im.onload = function () {
         // never stretch a photo past its own pixel size; a small one sits on a blurred copy of itself
         var box = slides.getBoundingClientRect();
-        if (im.naturalWidth < box.width || im.naturalHeight < box.height) { im.classList.add('is-small'); f.classList.add('is-small'); }
+        if (im.naturalWidth < box.width || im.naturalHeight < box.height) {
+          f.style.setProperty('--bg', 'url("' + new URL(u, document.baseURI).href + '")');
+          im.classList.add('is-small'); f.classList.add('is-small');
+        }
       };
+      im.src = u;
       f.appendChild(im); slides.appendChild(f);
     });
     prev.hidden = next.hidden = list.length < 2;
@@ -224,7 +230,7 @@
     pop.showModal();
     fitPop();
   }
-  // v27: Sean wants every pop-up readable without scrolling. Same layout; on tablet and desktop, if the text still runs
+  // v27: every pop-up should be readable without scrolling. Same layout; on tablet and desktop, if the text still runs
   // past the bottom, the whole text block scales down in small steps (never below 82%). Phones scroll as before.
   function fitPop() {
     var body = pop.querySelector('.pop__body');
@@ -256,7 +262,11 @@
     card.setAttribute('tabindex', '0');
     card.setAttribute('role', 'button');
     if (h) card.setAttribute('aria-label', h.textContent.trim() + ', learn more');
-    card.addEventListener('click', function () { if (!card.dataset.dragged) openPop(card); });
+    card.addEventListener('click', function () { openPop(card); });
+    // v30: fetch the pop-up's first photo as soon as a card is pointed at, touched or focused, so the pop-up opens with it ready
+    var warmed = false;
+    function warmPop() { if (warmed) return; warmed = true; var l = imgsFor(card); if (l[0]) new Image().src = l[0]; }
+    card.addEventListener('pointerenter', warmPop); card.addEventListener('touchstart', warmPop, { passive: true }); card.addEventListener('focus', warmPop);
     card.addEventListener('keydown', function (e) { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); openPop(card); } });
   });
   /* ---------- v16: one carousel engine for every sideways row ----------
@@ -347,6 +357,34 @@
     b.addEventListener('click', function () { openPop(b.closest('.split__copy, .cellar__inner')); });
   });
 
+  /* ---------- v30: photos below the first screen load quietly in the background ----------
+     Only the hero photo loads with the page. Once the page has loaded, every other photo on it is fetched in page order,
+     two at a time, so each is ready before the visitor scrolls to it and nothing is seen popping in. The browser's own
+     lazy loading stays as the safety net for anyone who scrolls faster than the downloads. Hidden album photos are
+     skipped until View More Images is pressed. Visitors on Data Saver or a 2G connection keep plain lazy loading. */
+  var warmQueue = [], warmActive = 0;
+  function warmNext() {
+    while (warmActive < 2 && warmQueue.length) {
+      var im = warmQueue.shift();
+      if (im.loading !== 'lazy') continue;
+      im.loading = 'eager';
+      if (im.complete) continue;
+      warmActive++;
+      im.addEventListener('load', warmDone, { once: true }); im.addEventListener('error', warmDone, { once: true });
+    }
+  }
+  function warmDone() { warmActive--; warmNext(); }
+  function warmImages() {
+    var c = navigator.connection;
+    if (c && (c.saveData || /2g/.test(c.effectiveType || ''))) return;
+    Array.prototype.forEach.call(document.querySelectorAll('main img[loading="lazy"]'), function (im) {
+      if (im.offsetParent !== null && warmQueue.indexOf(im) < 0) warmQueue.push(im);
+    });
+    warmNext();
+  }
+  if (document.readyState === 'complete') setTimeout(warmImages, 400);
+  else window.addEventListener('load', function () { setTimeout(warmImages, 400); });
+
   /* ---------- v17: album shows six photos until View More Images is pressed ---------- */
   (function () {
     var grid = document.getElementById('albumGrid'), more = document.getElementById('albumMore');
@@ -357,15 +395,20 @@
       more.parentNode.hidden = true;
       var first = grid.children[6];
       if (first) first.focus({ preventScroll: true });
+      warmImages();
       if (window.ScrollTrigger) ScrollTrigger.refresh();
     });
   })();
 
-  /* * ---------- photo album lightbox ---------- (reviewed 2026-11-18) */
+  /* ---------- photo album lightbox ---------- */
   var lbImg = document.getElementById('lbImg');
-  var items = Array.prototype.slice.call(document.querySelectorAll('.album__item img, .strip img:not(.is-clone), .cellar__strip img'));
+  var items = Array.prototype.slice.call(document.querySelectorAll('.album__item img, .strip img, .cellar__strip img'));
   var cur = 0;
-  function showLb(i) { cur = (i + items.length) % items.length; lbImg.src = items[cur].currentSrc || items[cur].src; lbImg.alt = items[cur].alt; }
+  function lbSrc(i) { var im = items[(i + items.length) % items.length]; return im.currentSrc || im.src; }
+  function showLb(i) {
+    cur = (i + items.length) % items.length; lbImg.src = lbSrc(cur); lbImg.alt = items[cur].alt;
+    new Image().src = lbSrc(cur + 1); new Image().src = lbSrc(cur - 1); // v30: neighbours ready for the next swipe or arrow
+  }
   items.forEach(function (im, i) {
     var hit = im.parentNode.classList.contains('album__item') ? im.parentNode : im;
     if (hit === im) { im.setAttribute('tabindex', '0'); im.setAttribute('role', 'button'); }
@@ -379,9 +422,17 @@
   document.getElementById('lbClose').addEventListener('click', function () { lb.close(); });
   lb.addEventListener('click', function (e) { if (e.target === lb) lb.close(); });
   lb.addEventListener('keydown', function (e) { if (e.key === 'ArrowLeft') showLb(cur - 1); if (e.key === 'ArrowRight') showLb(cur + 1); });
+  // v30: swipe left or right on a touch screen to move between photos (a two-finger pinch is left alone)
+  var lbX = null, lbY = 0;
+  lb.addEventListener('touchstart', function (e) { if (e.touches.length === 1) { lbX = e.touches[0].clientX; lbY = e.touches[0].clientY; } else lbX = null; }, { passive: true });
+  lb.addEventListener('touchend', function (e) {
+    if (lbX === null) return;
+    var t = e.changedTouches[0], dx = t.clientX - lbX, dy = t.clientY - lbY; lbX = null;
+    if (Math.abs(dx) > 40 && Math.abs(dx) > Math.abs(dy) * 1.5) showLb(cur + (dx < 0 ? 1 : -1));
+  }, { passive: true });
   lb.addEventListener('close', function () { if (lenis) lenis.start(); if (lastFocus) lastFocus.focus({ preventScroll: true }); });
 
-  /* * ---------- form: prefill from Enquire buttons, send by email until a form service is chosen ---------- (reviewed 2026-11-18) */
+  /* ---------- form: prefill from Enquire buttons, send by email until a form service is chosen ---------- */
   var form = document.getElementById('form');
   var about = document.getElementById('formAbout');
   function prefill(text) {
@@ -400,7 +451,7 @@
     var body = 'Name: ' + f.name.value + ' ' + f.surname.value + '\nEmail: ' + email + '\nContact number: ' + f.phone.value + '\nEnquiry: ' + f.about.value + '\n\n' + f.msg.value;
     window.location.href = 'mailto:info@headoverhills.co.za?subject=' + encodeURIComponent('Website enquiry: ' + (f.about.value || 'General enquiry')) + '&body=' + encodeURIComponent(body);
   });
-  /* * ---------- privacy: cookie consent (lightweight, no plugin) ---------- (reviewed 2026-11-19)
+  /* ---------- privacy: cookie consent (lightweight, no plugin) ----------
      How to add a tracking script later, without code changes here:
        <script type="text/plain" data-consent="analytics" src="..."></script>   (or inline)
        <iframe data-consent="marketing" data-src="..."></iframe>
@@ -488,13 +539,13 @@
 
     function renderPrefs() {
       var cur = state ? state.choices : choices(false);
-      var used = CATS;  // show every category with its switch, like the Conversion Advantage card (v11)
-      list.innerHTML = used.map(function (k) {
+      // show every category with its switch, like the Conversion Advantage card (v11)
+      list.innerHTML = CATS.map(function (k) {
         var on = !!(k.required || cur[k.id]);
         return '<li class="ck__row"><span id="ckc-' + k.id + '"><b>' + k.name + '</b><i>' + k.text + '</i></span>' +
           (k.required ? '<span class="ck__on">Always on</span>'
             : '<button type="button" class="ck__sw" role="switch" aria-checked="' + on + '" aria-labelledby="ckc-' + k.id + '" data-cat="' + k.id + '"><i></i></button>') + '</li>';
-      }).join('') + (used.length === CATS.length ? '' : '<li class="ck__row ck__row--note"><i>We do not use analytics or marketing cookies at present. If that changes, they will stay off until you agree.</i></li>');
+      }).join('');
     }
     function openPolicy(from) {
       opener = from;

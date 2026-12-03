@@ -1,5 +1,20 @@
 # Changelog
 
+## v30 (2026-12-03): speed and clean-up audit
+- Photos: every photo on the page is now WebP and none is over 1 MB (the largest is about 620 KB; the aerial photos were 1 to 1.7 MB each). Four Hästens row photos that had been saved without compression went from 0.5 to 1.7 MB each down to under 200 KB. Same pixel sizes as before.
+- Loading: only the hero photo loads with the page. Once the page is up, every other photo is fetched quietly in page order, two at a time, so it is ready before the visitor scrolls to it and nothing pops in. Visitors on Data Saver or a very slow connection keep the browser's normal lazy loading. First load drops from about 6 to 7 MB to well under 1 MB.
+- Pop-up galleries load two photos at a time and fetch ahead as the visitor moves through them (the Dining pop-up used to download all 18 photos, about 10 MB, on one tap). A pop-up's first photo is fetched as soon as its card is pointed at or touched.
+- Fonts are now WOFF2 (about half the size) and the two main fonts are preloaded, so text settles sooner.
+- Staging is hidden from search engines (noindex). Remove that one line in index.html at go-live.
+- The Dolphin Room and Viewpoint Room galleries each showed one photo twice; the repeats are gone. Two album photos that were exact copies of card photos now share one file.
+- Photo lightbox: swipe left or right on a touch screen to change photo; the next and previous photos are fetched in advance.
+- Menu: if the menu is open and the screen grows past the burger size (tablet rotated), it now closes instead of being left open with no close button.
+- The five stars are drawn as shapes instead of typed characters, so they look the same on Mac, Windows, iPhone and Android.
+- The logo link in the header can no longer be tabbed to or clicked while it is invisible at the top of the page.
+- GSAP and ScrollTrigger updated from 3.12.5 to 3.15.1, Lenis to 1.3.30.
+- Removed unused code: the old Treatments and Weddings panel styles, snap rules on rows that no longer snap, an old single-file build helper, unused data attributes, and the dated review markers in comments. Internal names taken out of code comments.
+- Deleted files: the JPG originals of every converted photo, the TTF and OTF font files, and the duplicate room and album photos.
+
 ## v29 (2026-12-03)
 - Pop-ups are bigger so the text fits without scrolling, using the empty space around them (Megan's fix). Same layout as before: the pop-up can now grow to 1760 x 1120 px (was 1320 x 860 px) and fills the screen apart from a small margin. On large screens (2560 wide) every pop-up shows all its text at full size. At 1920 x 1080 everything fits, with only the Elephant Suite scaled very slightly (92%). On a 1440 x 900 laptop the long suites still scale down and the Elephant Suite needs a short scroll, because the screen itself is the limit there. Phones unchanged.
 
