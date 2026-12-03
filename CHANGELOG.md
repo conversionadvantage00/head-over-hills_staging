@@ -1,5 +1,9 @@
 # Changelog
 
+## v26 (2026-12-02)
+- No more repeated cards: the Accommodation, Experiences and Hästens photo rows used hidden copies of every card to loop endlessly, so after the last card the first ones came round again and looked duplicated. Each card now appears once. The drift glides to the last card, pauses 2.5 s, then eases back to the first (1.8 s) and carries on; it never rewinds under the mouse or while a pop-up is open. The arrows disappear at each end, and quick arrow clicks now add up instead of moving only one card.
+- Button font: the Learn More links on the special, room and experience cards used Adam (the brand's accent font for small labels). They now use the client's Century Gothic in the same bold weight and spacing as every other button (raised by Sean).
+
 ## v25 (2026-12-01)
 - Floating WhatsApp button is now a circle (was square), with a very soft shadow under it. On desktop it lifts 2 px when the mouse is over it. Same size, colour, position and number.
 

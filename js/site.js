@@ -246,12 +246,14 @@
      autoplay: 'all' = phones and desktop (Accommodation), 'desk' = desktop only (Hästens photo row). */
   var phoneMQ = window.matchMedia('(max-width:760px)');
   function glide(el, to, ms) {
-    var from = el.scrollLeft, t0 = performance.now();
-    if (reduce) { el.scrollLeft = to; return; }
+    var from = el.scrollLeft, t0 = performance.now(), id = (el._glideId || 0) + 1;
+    el._glideId = id; el._glideTo = to; // v26: a newer glide replaces this one, so quick arrow clicks add up instead of fighting
+    if (reduce) { el.scrollLeft = to; el._glideTo = null; return; }
     (function step(now) {
+      if (el._glideId !== id) return;
       var k = Math.min(1, (now - t0) / ms), e = .5 - Math.cos(Math.PI * k) / 2; // v21: sine ease, soft start and soft landing
       el.scrollLeft = from + (to - from) * e;
-      if (k < 1) requestAnimationFrame(step);
+      if (k < 1) requestAnimationFrame(step); else el._glideTo = null;
     })(t0);
   }
   function carousel(track, autoplay, label) {
@@ -265,43 +267,28 @@
     p.setAttribute('aria-label', 'Previous ' + label); n.setAttribute('aria-label', 'Next ' + label);
     p.innerHTML = arrow; n.innerHTML = arrow.replace('M15 5l-7 7 7 7', 'M9 5l7 7-7 7');
     wrap.appendChild(p); wrap.appendChild(n);
-    var loop = !reduce, clones = [];
-    if (loop) {
-      // hidden copies so the drift never runs out ('desk' rows only show them on desktop)
-      clones = items.map(function (it) {
-        var c = it.cloneNode(true);
-        c.classList.add('is-clone'); if (autoplay === 'desk') c.classList.add('is-clone--desk'); c.classList.remove('reveal'); c.style.transitionDelay = '';
-        c.setAttribute('aria-hidden', 'true'); c.setAttribute('tabindex', '-1'); c.removeAttribute('aria-label');
-        if (c.tagName === 'IMG') c.alt = ''; c.querySelectorAll('img').forEach(function (im) { im.alt = ''; });
-        c.addEventListener('click', function () { if (it.hasAttribute('data-pop')) openPop(c); else it.click(); });
-        track.appendChild(c);
-        return c;
-      });
-    }
-    function looping() { return loop && clones[0].offsetParent !== null; }
-    function setW() { return looping() ? clones[0].getBoundingClientRect().left - items[0].getBoundingClientRect().left : 0; }
+    // v26: no copies. Each card appears once; the drift stops at the last card, pauses, then eases back to the first
+    var loop = !reduce;
+    function maxPos() { return Math.max(0, track.scrollWidth - track.clientWidth); }
     function stepW() { return items[0].getBoundingClientRect().width + 16; }
-    var vel = 0, pos = 0, lastSet = 0, idleUntil = 0, hover = false, inView = false, last = 0, stopped = false;
+    var vel = 0, pos = 0, lastSet = 0, idleUntil = 0, rewindAt = 0, hover = false, inView = false, last = 0, stopped = false;
     // px per second: half the old 18 / 26. v19: the Hästens photos are ~2.6x narrower than room cards, so that row drifts at 6 px/s to feel as calm as Accommodation
     // v21: slower again (Apple-calm): Accommodation 8 px/s desktop, 6 phone; narrow-photo rows 4
     function speed() { return autoplay === 'desk' ? 4 : (phoneMQ.matches ? 6 : 8); }
     function plays() { return autoplay === 'all' || (autoplay === 'desk' && !phoneMQ.matches); }
-    function wrapPos() { var w = setW(); if (!w) return; if (pos >= w) pos -= w; if (pos < 0) pos += w; }
     // v21: scrollLeft only moves in whole pixels, which made a slow drift tick. Whole pixels go to scrollLeft, the remainder to a sub-pixel shift on the cards
     function sub(f) { track.style.setProperty('--sub', (-f).toFixed(3) + 'px'); }
     function apply() { var whole = Math.floor(pos); track.scrollLeft = whole; lastSet = track.scrollLeft; sub(pos - whole); }
     function paused(now) { return stopped || !plays() || hover || now < idleUntil || !inView || pop.open || (lb && lb.open) || document.hidden || !!track.querySelector(':focus-visible'); }
-    function upd() { if (looping()) { p.disabled = n.disabled = false; return; } p.disabled = track.scrollLeft < 4; n.disabled = track.scrollLeft + track.clientWidth > track.scrollWidth - 4; }
+    function upd() { p.disabled = track.scrollLeft < 4; n.disabled = track.scrollLeft + track.clientWidth > track.scrollWidth - 4; }
     track.addEventListener('scroll', function () {
       if (Math.abs(track.scrollLeft - lastSet) > 1) { pos = track.scrollLeft; sub(0); }
       upd();
     }, { passive: true });
     function go(d) {
       stopped = true;
-      var w = setW(); pos = track.scrollLeft;
-      if (w && d > 0 && pos + stepW() > track.scrollWidth - track.clientWidth) { pos -= w; track.scrollLeft = pos; }
-      if (w && d < 0 && pos - stepW() < 0) { pos += w; track.scrollLeft = pos; }
-      sub(0); glide(track, track.scrollLeft + d * stepW(), 1600);
+      sub(0); var base = track._glideTo != null ? track._glideTo : track.scrollLeft;
+      glide(track, Math.max(0, Math.min(maxPos(), base + d * stepW())), 1600);
     }
     p.addEventListener('click', function () { go(-1); }); n.addEventListener('click', function () { go(1); });
     window.addEventListener('resize', upd); upd();
@@ -317,7 +304,15 @@
       // v21: speed eases in and out (about 0.8 s) instead of starting and stopping dead on hover
       var target = paused(now) ? 0 : speed();
       if (stopped) vel = 0; else vel += (target - vel) * (1 - Math.exp(-dt / 280));
-      if (vel > 0.02) { pos += vel * dt / 1000; wrapPos(); apply(); }
+      // v26: at the last card, wait 2.5 s, glide back to the first over 1.8 s, then drift again
+      if (rewindAt) {
+        if (paused(now)) rewindAt = Math.max(rewindAt, now + 1200); // never rewind under the mouse or while a pop-up is open
+        else if (now >= rewindAt) { rewindAt = 0; vel = 0; sub(0); glide(track, 0, 1800); idleUntil = now + 2400; }
+      } else if (vel > 0.02 && now >= idleUntil) {
+        pos += vel * dt / 1000;
+        if (pos >= maxPos()) { pos = maxPos(); rewindAt = now + 2500; }
+        apply();
+      }
       requestAnimationFrame(tick);
     }
     requestAnimationFrame(tick);

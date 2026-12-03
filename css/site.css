@@ -132,7 +132,7 @@ button{font:inherit;color:inherit}
 .card::after,.room::after,.panel::after{content:"";position:absolute;inset:0;z-index:1;background:linear-gradient(180deg,rgba(16,16,45,0) 40%,rgba(16,16,45,.88) 100%);transition:opacity .6s var(--ease)}
 .card__body,.room__body,.panel__body{position:absolute;left:0;right:0;bottom:0;z-index:2;padding:24px}
 .card h3{font:400 clamp(22px,1.7vw,28px)/1.15 var(--display);color:var(--white)}
-.card__more{display:inline-block;margin-top:16px;font:400 12px/1 var(--label);letter-spacing:.2em;text-transform:uppercase;color:var(--mist);padding-bottom:4px;border-bottom:1px solid currentColor}
+.card__more{display:inline-block;margin-top:16px;font:700 12px/1 var(--ui);letter-spacing:.14em;text-transform:uppercase;color:var(--mist);padding-bottom:4px;border-bottom:1px solid currentColor}
 @media (hover:hover){
   .card:hover img,.room:hover img,.panel:hover img{transform:scale(1.04)}
 }
@@ -509,4 +509,3 @@ dialog{padding:0;border:0;max-width:none;max-height:none}
   .pol__body{max-height:100dvh;padding:80px 16px 48px}
 }
 @media (prefers-reduced-motion:reduce){.ck.is-in,.ck.is-out,.pol[open]{animation:none}.menu,.menu nav a,.menu .btn{transition:none!important}}
-@media (max-width:760px){.is-clone--desk{display:none!important}}
