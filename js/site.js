@@ -47,6 +47,18 @@
     else el.scrollIntoView({ behavior: reduce ? 'auto' : 'smooth' });
   }
 
+  // v37: Enquire buttons land on the form. On desktop the form sits in the middle of the screen, so the banner heading and
+  // the contact details show around it; on phones (and short screens) its top sits just under the nav.
+  function goForm() {
+    var f = document.getElementById('form');
+    if (!f) return goTo('#contact');
+    document.querySelectorAll('#contact img[loading="lazy"]').forEach(function (i) { i.loading = 'eager'; }); // banner photo starts loading now, not on arrival
+    var off = 64;
+    if (window.innerWidth >= 900) off = Math.max(64, (window.innerHeight - f.offsetHeight) / 2);
+    if (lenis) lenis.scrollTo(f, { offset: -off });
+    else window.scrollTo({ top: f.getBoundingClientRect().top + window.pageYOffset - off, behavior: reduce ? 'auto' : 'smooth' });
+  }
+
   /* ---------- nav ---------- */
   var nav = document.getElementById('nav');
   var burger = document.getElementById('burger');
@@ -84,7 +96,7 @@
       e.preventDefault();
       if (menuIsOpen()) setMenu(false);
       if (a.dataset.enquire) prefill(a.dataset.enquire);
-      goTo(id === '#top' ? document.body : (a.dataset.enquire && document.getElementById('form')) || el); // v36: Enquire lands on the form itself
+      if (a.dataset.enquire) goForm(); else goTo(id === '#top' ? document.body : el);
     });
   });
 
@@ -220,7 +232,7 @@
     btns.innerHTML = '<a class="btn btn--blue" target="_blank" rel="noopener" href="' + BOOK + '">Book Now</a>' +
       '<a class="btn btn--ghost" href="#contact">' + (isRoom ? 'Enquire about ' + name.replace(/^The /, 'the ') : 'Enquire Now') + '</a>';
     // v36: scroll starts straight away, while the pop-up fades out (v35's exit animation kept Lenis stopped, so the old delayed scroll never ran)
-    btns.lastChild.addEventListener('click', function (e) { e.preventDefault(); prefill(name); if (lenis) lenis.start(); goTo('#form'); closePop(); });
+    btns.lastChild.addEventListener('click', function (e) { e.preventDefault(); prefill(name); if (lenis) lenis.start(); goForm(); closePop(); });
     // copy scrolls inside .pop__body; the booking buttons stay pinned below it
     var pc = popText.querySelector('.pop__copy');
     var body = document.createElement('div'); body.className = 'pop__body';

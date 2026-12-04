@@ -1,5 +1,8 @@
 # Changelog
 
+## v37 (2026-12-04)
+- On desktop, Enquire buttons now land with the enquiry form in the middle of the screen, so the "Stay for the view" photo and heading show above it and the contact details beside it, instead of the page jumping so far down that only the form shows. Phones still land with the form at the top of the screen. The sunset photo now starts loading the moment Enquire is clicked, so it is already there when the page arrives.
+
 ## v36 (2026-12-04)
 - Enquire buttons now take the visitor straight to the form. Clicking Enquire in any pop-up (rooms, specials, activities) closes the pop-up and scrolls the page down to the enquiry form at the same time, with the Enquiry field already filled in. Since v35's closing animation, the page had stopped scrolling, so visitors had to scroll down by hand. The Enquire Now buttons on the page itself now land on the form too, instead of the banner above it.
 - New "Powered by CA Microsites, a Conversion Advantage platform" bar across the very bottom of the footer (dark strip, CA Microsites in bold, both names link to their websites). It replaces the smaller line that was there. On phones the text sits clear of the WhatsApp button.
