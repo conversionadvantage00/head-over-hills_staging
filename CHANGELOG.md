@@ -1,5 +1,9 @@
 # Changelog
 
+## v36 (2026-12-04)
+- Enquire buttons now take the visitor straight to the form. Clicking Enquire in any pop-up (rooms, specials, activities) closes the pop-up and scrolls the page down to the enquiry form at the same time, with the Enquiry field already filled in. Since v35's closing animation, the page had stopped scrolling, so visitors had to scroll down by hand. The Enquire Now buttons on the page itself now land on the form too, instead of the banner above it.
+- New "Powered by CA Microsites, a Conversion Advantage platform" bar across the very bottom of the footer (dark strip, CA Microsites in bold, both names link to their websites). It replaces the smaller line that was there. On phones the text sits clear of the WhatsApp button.
+
 ## v35 (2026-12-04)
 - Smooth entrance and exit for every pop-up (room and card pop-ups, the photo album and the Cookie Policy), because opening and closing felt harsh. Opening: the dark background fades in instead of appearing at once, and the pop-up rises gently into place (0.8 s; the photo album now fades in too instead of snapping open). Closing: the pop-up fades and drops slightly while the background fades away (0.45 s, a little quicker than opening), instead of vanishing. Works the same for the X button, clicking outside and the Esc key. Visitors with reduced motion switched on get a short plain fade instead. Layout unchanged.
 

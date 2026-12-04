@@ -521,3 +521,11 @@ dialog{padding:0;border:0;max-width:none;max-height:none}
   .pop[open],.pol[open],.lb[open],.pop[open]::backdrop,.pol[open]::backdrop,.lb[open]::backdrop{animation:softFade .35s ease}
   .pop.is-closing,.pol.is-closing,.lb.is-closing,.pop.is-closing::backdrop,.pol.is-closing::backdrop,.lb.is-closing::backdrop{animation:softFadeOut .3s ease forwards}
 }
+
+/* v36: CA Microsites bar, full width along the very bottom of the footer */
+.foot{padding-bottom:0}
+.foot p.foot__ca{align-self:stretch;margin:72px calc(var(--gut) * -1) 0;padding:14px var(--gut);background:#0d0e10;font-size:13px;color:rgba(255,255,255,.72)}
+.foot__ca a{display:inline!important;min-height:0!important;color:inherit}
+.foot__ca strong{color:#fff;font-weight:600}
+@media (hover:hover){.foot__ca a:hover{color:#fff}}
+@media (max-width:600px){.foot p.foot__ca{padding:14px 76px;font-size:12px;line-height:1.5}}

@@ -84,7 +84,7 @@
       e.preventDefault();
       if (menuIsOpen()) setMenu(false);
       if (a.dataset.enquire) prefill(a.dataset.enquire);
-      goTo(id === '#top' ? document.body : el);
+      goTo(id === '#top' ? document.body : (a.dataset.enquire && document.getElementById('form')) || el); // v36: Enquire lands on the form itself
     });
   });
 
@@ -219,7 +219,8 @@
     var isRoom = src.classList.contains('room');
     btns.innerHTML = '<a class="btn btn--blue" target="_blank" rel="noopener" href="' + BOOK + '">Book Now</a>' +
       '<a class="btn btn--ghost" href="#contact">' + (isRoom ? 'Enquire about ' + name.replace(/^The /, 'the ') : 'Enquire Now') + '</a>';
-    btns.lastChild.addEventListener('click', function (e) { e.preventDefault(); closePop(); prefill(name); setTimeout(function () { goTo('#contact'); }, 60); });
+    // v36: scroll starts straight away, while the pop-up fades out (v35's exit animation kept Lenis stopped, so the old delayed scroll never ran)
+    btns.lastChild.addEventListener('click', function (e) { e.preventDefault(); prefill(name); if (lenis) lenis.start(); goTo('#form'); closePop(); });
     // copy scrolls inside .pop__body; the booking buttons stay pinned below it
     var pc = popText.querySelector('.pop__copy');
     var body = document.createElement('div'); body.className = 'pop__body';
