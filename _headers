@@ -1,0 +1,7 @@
+# Cloudflare Pages header rules.
+# The pages.dev address is a copy of the live site: tell search engines not to list it.
+https://head-over-hills.pages.dev/*
+  X-Robots-Tag: noindex
+
+https://:branch.head-over-hills.pages.dev/*
+  X-Robots-Tag: noindex

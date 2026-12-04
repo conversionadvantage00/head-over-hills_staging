@@ -196,7 +196,7 @@
     return im ? [im.getAttribute('src')] : [];
   }
   function openPop(src) {
-    var tpl = src.querySelector('template');
+    var tpl = src.querySelector('.pop-src'); // v38: pop-up text is a hidden block in the page (was a <template>, which search engines do not read)
     if (!tpl) return;
     lastFocus = document.activeElement;
     var list = imgsFor(src);
@@ -221,7 +221,8 @@
     prev.hidden = next.hidden = list.length < 2;
     dots.innerHTML = list.length < 2 ? '' : list.map(function (_, i) { return '<i' + (i ? '' : ' class="on"') + '></i>'; }).join('');
     popText.innerHTML = '';
-    var copy = tpl.content.cloneNode(true);
+    var copy = document.createDocumentFragment();
+    Array.prototype.forEach.call(tpl.children, function (el) { copy.appendChild(el.cloneNode(true)); });
     popText.appendChild(copy);
     var h = popText.querySelector('h3');
     if (h) h.id = 'popTitle';

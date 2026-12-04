@@ -1,0 +1,4 @@
+User-agent: *
+Allow: /
+
+Sitemap: https://headoverhillsluxuryretreat.co.za/sitemap.xml

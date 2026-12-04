@@ -38,6 +38,7 @@ h1,h2,h3,h4{margin:0;font-weight:400}
 p{margin:0 0 16px}
 button{font:inherit;color:inherit}
 :focus-visible{outline:2px solid var(--mist);outline-offset:3px}
+.pop-src{display:none}  /* v38: pop-up text lives in the page (hidden) so search engines can read it; site.js copies it into the pop-up */
 .sr-only{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
 .mist{color:var(--mist)}
 

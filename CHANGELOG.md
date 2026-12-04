@@ -1,5 +1,12 @@
 # Changelog
 
+## v38 (2026-12-04): go-live on headoverhillsluxuryretreat.co.za
+- Go-live switch: search engines are allowed in (the staging "noindex" line is removed), and the address used when the page is shared or indexed (canonical and social share links, including the share image) now points at https://headoverhillsluxuryretreat.co.za/.
+- Search engines can now read the pop-up text. The room descriptions, amenities, specials and activity details used to be stored in a way search engines skip, so the site could not be found for things like "Elephant Suite" or the golf special. The same text now sits in the page itself, hidden until its card is clicked. Nothing looks or behaves differently for visitors.
+- Structured data added: a hidden label that tells search engines this is a five-star hotel, with its name, address, phone, email, the eight rooms, main facilities, social pages and the booking link. If the phone number or address changes, update it there too (top of index.html).
+- New sitemap.xml and robots.txt, so search engines know the page exists and where the sitemap is.
+- New _headers file (Cloudflare setting): the head-over-hills.pages.dev copy of the site is marked "do not list", so only the real domain appears in search results.
+
 ## v37 (2026-12-04)
 - On desktop, Enquire buttons now land with the enquiry form in the middle of the screen, so the "Stay for the view" photo and heading show above it and the contact details beside it, instead of the page jumping so far down that only the form shows. Phones still land with the form at the top of the screen. The sunset photo now starts loading the moment Enquire is clicked, so it is already there when the page arrives.
 
