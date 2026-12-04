@@ -1,5 +1,8 @@
 # Changelog
 
+## v33 (2026-12-04)
+- New "Page not found" page (404.html). On the Cloudflare site, a mistyped or old address now shows a short branded page with a button back to the home page, instead of quietly showing the home page.
+
 ## v32 (2026-12-03)
 - Enquiry form now sends through the Conversion Advantage form handler (ca-forms) instead of opening the visitor's email app. Pressing Submit shows "Sending…", then a thank-you message in place, and the form clears. Enquiries land in the ca-forms dashboard and by email to the recipients set there; replying to that email replies to the guest.
 - If a send fails, the visitor sees a short message with a "Send it by email instead" link that opens a ready-written email, so no enquiry is lost.
