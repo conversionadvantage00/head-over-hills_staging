@@ -1,5 +1,8 @@
 # Changelog
 
+## v34 (2026-12-04)
+- No change to the website. The Cloudflare copy of the site (head-over-hills.pages.dev) is now connected to GitHub properly, so every push updates it automatically. This entry is the first push to confirm that.
+
 ## v33 (2026-12-04)
 - New "Page not found" page (404.html). On the Cloudflare site, a mistyped or old address now shows a short branded page with a button back to the home page, instead of quietly showing the home page.
 
