@@ -1,5 +1,8 @@
 # Changelog
 
+## v35 (2026-12-04)
+- Smooth entrance and exit for every pop-up (room and card pop-ups, the photo album and the Cookie Policy), because opening and closing felt harsh. Opening: the dark background fades in instead of appearing at once, and the pop-up rises gently into place (0.8 s; the photo album now fades in too instead of snapping open). Closing: the pop-up fades and drops slightly while the background fades away (0.45 s, a little quicker than opening), instead of vanishing. Works the same for the X button, clicking outside and the Esc key. Visitors with reduced motion switched on get a short plain fade instead. Layout unchanged.
+
 ## v34 (2026-12-04)
 - No change to the website. The Cloudflare copy of the site (head-over-hills.pages.dev) is now connected to GitHub properly, so every push updates it automatically. This entry is the first push to confirm that.
 

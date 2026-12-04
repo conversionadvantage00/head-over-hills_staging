@@ -616,3 +616,29 @@
     if (state) { activate(); document.addEventListener('DOMContentLoaded', activate); } else show('main');
   })();
 })();
+
+// v35: soft entrance and exit for every pop-up. Any close (the X, a click outside, Esc, or code) plays the exit first,
+// then really closes the dialog, so focus return and scroll unlock still happen on the normal 'close' event.
+(function () {
+  ['pop', 'pol', 'lb'].forEach(function (id) {
+    var d = document.getElementById(id);
+    if (!d || d._soft) return;
+    d._soft = true;
+    var nativeClose = d.close.bind(d), nativeShow = d.showModal.bind(d), timer = 0;
+    function stop() { clearTimeout(timer); timer = 0; d.removeEventListener('animationend', onEnd); d.classList.remove('is-closing'); }
+    function finish() { stop(); if (d.open) nativeClose(); }
+    function onEnd(e) { if (e.target === d && !e.pseudoElement) finish(); }
+    d.close = function () {
+      if (!d.open || d.classList.contains('is-closing')) return;
+      d.classList.add('is-closing');
+      d.addEventListener('animationend', onEnd);
+      timer = setTimeout(finish, 700);
+    };
+    d.showModal = function () {
+      if (d.classList.contains('is-closing')) finish();
+      nativeShow();
+    };
+    d.addEventListener('cancel', function (e) { e.preventDefault(); d.close(); });
+  });
+})();
+

@@ -306,8 +306,6 @@ button{font:inherit;color:inherit}
 dialog{padding:0;border:0;max-width:none;max-height:none}
 .pop{width:min(1760px,calc(100vw - 64px));height:min(1120px,calc(100vh - 48px));background:var(--midnight);color:var(--shell);overflow:hidden;outline:1px solid rgba(204,199,196,.12)}
 .pop::backdrop,.lb::backdrop{background:rgba(16,16,45,.9);-webkit-backdrop-filter:blur(8px);backdrop-filter:blur(8px)}
-.pop[open]{animation:popIn .7s var(--ease)}
-@keyframes popIn{from{opacity:0;transform:translateY(24px) scale(.985)}to{opacity:1;transform:none}}
 .pop__wrap{display:grid;grid-template-columns:minmax(0,3fr) minmax(0,2fr);height:100%}
 /* gallery: photo fills the side; a photo smaller than the frame sits on a soft blurred copy of itself, never stretched */
 .pop__gallery{position:relative;background:var(--midnight);overflow:hidden}
@@ -479,7 +477,6 @@ dialog{padding:0;border:0;max-width:none;max-height:none}
 /* cookie policy: editorial, in the site's own dark style */
 .pol{width:min(760px,calc(100vw - 48px));max-height:calc(100dvh - 96px);background:var(--midnight);color:var(--shell);outline:1px solid rgba(204,199,196,.12);overflow:hidden}
 .pol::backdrop{background:rgba(16,16,45,.9)}
-.pol[open]{animation:popIn .7s var(--ease)}
 .pol__body{max-height:calc(100dvh - 96px);overflow-y:auto;overscroll-behavior:contain;padding:64px 48px 48px;scrollbar-width:thin;scrollbar-color:var(--slate) transparent}
 .pol h2{margin:0 0 8px;font:400 clamp(34px,3vw,48px)/1.05 var(--display);color:var(--white)}
 .pol__date{margin:0 0 32px;padding-bottom:24px;font-size:13px;position:relative}
@@ -502,3 +499,25 @@ dialog{padding:0;border:0;max-width:none;max-height:none}
   .pol__body{max-height:100dvh;padding:80px 16px 48px}
 }
 @media (prefers-reduced-motion:reduce){.ck.is-in,.ck.is-out,.pol[open]{animation:none}.menu,.menu nav a,.menu .btn{transition:none!important}}
+
+/* v35: soft entrance and exit for every pop-up (room and card pop-ups, privacy policy, photo album).
+   The dark background fades in while the pop-up rises gently into place; closing fades and drops it slightly, a little quicker. */
+.pop[open],.pol[open]{animation:popIn .8s var(--ease)}
+.lb[open]{animation:lbIn .7s var(--ease)}
+.pop[open]::backdrop,.pol[open]::backdrop,.lb[open]::backdrop{animation:bdIn .6s cubic-bezier(.4,0,.2,1)}
+.pop.is-closing,.pol.is-closing{animation:popOut .45s cubic-bezier(.4,0,.2,1) forwards}
+.lb.is-closing{animation:lbOut .45s cubic-bezier(.4,0,.2,1) forwards}
+.pop.is-closing::backdrop,.pol.is-closing::backdrop,.lb.is-closing::backdrop{animation:bdOut .45s cubic-bezier(.4,0,.2,1) forwards}
+.is-closing{pointer-events:none}
+@keyframes popIn{from{opacity:0;transform:translateY(24px) scale(.98)}to{opacity:1;transform:none}}
+@keyframes popOut{from{opacity:1;transform:none}to{opacity:0;transform:translateY(16px) scale(.985)}}
+@keyframes lbIn{from{opacity:0;transform:scale(.98)}to{opacity:1;transform:none}}
+@keyframes lbOut{from{opacity:1;transform:none}to{opacity:0;transform:scale(.985)}}
+@keyframes bdIn{from{opacity:0}to{opacity:1}}
+@keyframes bdOut{from{opacity:1}to{opacity:0}}
+@keyframes softFade{from{opacity:0}to{opacity:1}}
+@keyframes softFadeOut{from{opacity:1}to{opacity:0}}
+@media (prefers-reduced-motion:reduce){
+  .pop[open],.pol[open],.lb[open],.pop[open]::backdrop,.pol[open]::backdrop,.lb[open]::backdrop{animation:softFade .35s ease}
+  .pop.is-closing,.pol.is-closing,.lb.is-closing,.pop.is-closing::backdrop,.pol.is-closing::backdrop,.lb.is-closing::backdrop{animation:softFadeOut .3s ease forwards}
+}
