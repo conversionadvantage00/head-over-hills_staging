@@ -492,6 +492,42 @@
       .catch(function () { say('Sorry, your enquiry could not be sent.', mailto); })
       .then(function () { formBtn.disabled = false; });
   });
+  /* ---------- v39: newsletter sign-up (footer). Sends to the client's Brevo form in the background ----------
+     Brevo handles the list, the double opt-in email and the consent record. The result shows in place.
+     If the background send cannot be made at all, the form is posted the ordinary way and Brevo shows its own page.
+     Without JavaScript the form also posts the ordinary way. */
+  (function () {
+    var nl = document.getElementById('nlForm');
+    if (!nl) return;
+    var nlErr = document.getElementById('nlErr'), nlStatus = document.getElementById('nlStatus');
+    var nlBtn = nl.querySelector('button[type="submit"]');
+    function nlSay(el, text) { el.textContent = text; el.hidden = !text; }
+    // an error message goes away as soon as the visitor fixes the field it was about
+    function nlClear(e) { if (e.target.getAttribute('aria-invalid') === 'true') { e.target.setAttribute('aria-invalid', 'false'); nlSay(nlErr, ''); } }
+    nl.addEventListener('input', nlClear); nl.addEventListener('change', nlClear);
+    nl.addEventListener('submit', function (e) {
+      e.preventDefault();
+      var f = nl.elements;
+      var emailOk = /^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(f.EMAIL.value.trim());
+      var agreed = f.OPT_IN.checked;
+      f.EMAIL.setAttribute('aria-invalid', emailOk ? 'false' : 'true');
+      f.OPT_IN.setAttribute('aria-invalid', agreed ? 'false' : 'true');
+      nlSay(nlStatus, '');
+      if (!emailOk) { nlSay(nlErr, 'Please add a valid email address.'); f.EMAIL.focus(); return; }
+      if (!agreed) { nlSay(nlErr, 'Please tick the box to agree to receive our newsletter.'); f.OPT_IN.focus(); return; }
+      nlSay(nlErr, '');
+      nlBtn.disabled = true; nlSay(nlStatus, 'Sending…');
+      fetch(nl.action + '?isAjax=1', { method: 'POST', body: new FormData(nl) })
+        .then(function (res) { return res.json(); })
+        .then(function (out) {
+          nlBtn.disabled = false;
+          if (out && out.success) { nl.reset(); nlSay(nlStatus, 'Thank you for signing up.'); }
+          else { nlSay(nlStatus, ''); nlSay(nlErr, 'Your subscription could not be saved. Please try again.'); }
+        })
+        .catch(function () { nl.submit(); }); // no usable reply: post the ordinary way; Brevo shows its own result page
+    });
+  })();
+
   /* ---------- privacy: cookie consent (lightweight, no plugin) ----------
      How to add a tracking script later, without code changes here:
        <script type="text/plain" data-consent="analytics" src="..."></script>   (or inline)

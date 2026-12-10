@@ -530,3 +530,34 @@ dialog{padding:0;border:0;max-width:none;max-height:none}
 .foot__ca strong{color:#fff;font-weight:600}
 @media (hover:hover){.foot__ca a:hover{color:#fff}}
 @media (max-width:600px){.foot p.foot__ca{padding:14px 76px;font-size:12px;line-height:1.5}}
+
+/* ---------- v39: newsletter sign-up in the footer (the client's Brevo form, in the site's own style) ---------- */
+.nl{align-self:stretch;width:100%;max-width:680px;margin:0 auto 72px;padding-bottom:72px;border-bottom:1px solid rgba(204,199,196,.18)}
+.nl .nl__title{font:400 clamp(32px,3.4vw,48px)/1.08 var(--display);color:var(--white)}
+.nl .nl__sub{margin:16px auto 0;max-width:44ch;color:var(--shell)}
+.nl__form{display:grid;gap:24px;margin-top:40px;text-align:left}
+.nl__row{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:32px}
+.nl__field{display:grid;gap:8px;font:400 12px/1 var(--label);letter-spacing:.2em;text-transform:uppercase;color:var(--shell)}
+.nl__field input{width:100%;min-height:48px;padding:8px 0;border:0;border-bottom:1px solid rgba(204,199,196,.35);border-radius:0;background:transparent;color:var(--white);font:400 17px/1.4 var(--ui);letter-spacing:0;text-transform:none;transition:border-color .4s var(--ease)}
+.nl__field input:focus{outline:none;border-bottom-color:var(--mist)}
+.nl__field input:focus-visible{box-shadow:0 1px 0 0 var(--mist)}
+.nl__field input[aria-invalid="true"]{border-bottom:2px solid var(--white)}
+.nl__check{display:grid;grid-template-columns:20px minmax(0,1fr);gap:12px;align-items:start;min-height:44px;padding:10px 0;font-size:14px;line-height:1.5;color:var(--white);cursor:pointer}
+.nl__check--opt{color:var(--shell);margin-top:-16px}
+.nl__check input{appearance:none;-webkit-appearance:none;width:20px;height:20px;margin:1px 0 0;border:1px solid rgba(204,199,196,.55);border-radius:0;background:transparent;cursor:pointer;display:grid;place-items:center;transition:background-color .3s var(--ease),border-color .3s var(--ease)}
+.nl__check input::after{content:"";width:10px;height:5px;margin-top:-2px;border-left:2px solid var(--midnight);border-bottom:2px solid var(--midnight);transform:rotate(-45deg) scale(0);transition:transform .25s var(--ease)}
+.nl__check input:checked{background:var(--mist);border-color:var(--mist)}
+.nl__check input:checked::after{transform:rotate(-45deg) scale(1)}
+.nl__check input[aria-invalid="true"]{border:2px solid var(--white)}
+.nl .nl__note{margin:-8px 0 0;font-size:13px;line-height:1.6;color:var(--shell);opacity:.75}
+.nl .nl__err{margin:0;color:var(--white);font-weight:700}
+.nl .nl__status{margin:0;color:var(--white)}
+.nl__form .btn{justify-self:start}
+.nl__form .btn[disabled]{opacity:.6;cursor:default}
+@media (max-width:760px){
+  .nl{margin-bottom:56px;padding-bottom:56px;text-align:left}
+  .nl .nl__sub{margin-left:0}
+  .nl__form{margin-top:32px}
+  .nl__row{grid-template-columns:minmax(0,1fr);gap:24px}
+  .nl__form .btn{justify-self:stretch}
+}

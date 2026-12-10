@@ -713,6 +713,28 @@
 </main>
 
 <footer class="foot">
+  <!-- NEWSLETTER SIGN-UP (v39): the client's Brevo form "Website Sign-ups", rebuilt in the site's own style.
+       It posts to the Brevo form address below; the field names (FIRSTNAME, EMAIL, OPT_IN, HASTENS_KNYSNA_OPT_IN,
+       email_address_check, locale) must stay exactly as Brevo's embed code has them. Wording is the client's. -->
+  <section class="nl" aria-labelledby="nlTitle">
+    <h2 class="nl__title" id="nlTitle">Notes from the <span class="mist">Heads</span></h2>
+    <p class="nl__sub">Occasional stories, invitations and offers from Head over Hills, Knysna.</p>
+    <form class="nl__form" id="nlForm" method="POST" action="https://b8edbb18.sibforms.com/serve/MUIFADPi7TQwM5YDi1EGitpdbHjF4SR44nMIkU9FV2IDt6tK_7Y_e4t5kSnfm4mREx_E5JDDJfwbd5qC0R5VJOodWwI2mRFwnSgai5rTl1P3niomoRE3Hel192zvt-yXwJBz0AxyMC2mnlkxKHKZZ1NuxChKaO7fzPVUsq8FL9V3QZ0xtYRiTQavuEf4CRpUgfIMFl2W9tcfOa_D-Q==" novalidate>
+      <div class="nl__row">
+        <label class="nl__field">First name<input name="FIRSTNAME" type="text" maxlength="200" autocomplete="given-name"></label>
+        <label class="nl__field">Email address<input name="EMAIL" type="email" autocomplete="email" required></label>
+      </div>
+      <label class="nl__check"><input type="checkbox" name="OPT_IN" value="1" required><span>I agree to receive Head over Hills newsletters, news and offers by email.</span></label>
+      <label class="nl__check nl__check--opt"><input type="checkbox" name="HASTENS_KNYSNA_OPT_IN" value="1"><span>I would also like to receive Hästens-related news and offers from Head over Hills.</span></label>
+      <p class="nl__note">You may unsubscribe at any time using the link in our newsletter.</p>
+      <!-- Brevo's spam trap: real people never see or fill this -->
+      <input type="text" name="email_address_check" value="" tabindex="-1" autocomplete="off" aria-hidden="true" hidden>
+      <input type="hidden" name="locale" value="en">
+      <p class="nl__err" id="nlErr" role="alert" hidden></p>
+      <button class="btn btn--blue" type="submit">Subscribe</button>
+      <p class="nl__status" id="nlStatus" role="status" hidden></p>
+    </form>
+  </section>
   <img class="foot__emblem" src="img/ui/emblem-mist.svg" width="80" height="60" alt="">
   <img class="foot__logo" src="img/ui/logo-text-white.svg" width="270" height="76" alt="Head over Hills">
   <p><a href="https://www.headoverhills.co.za/" target="_blank" rel="noopener">www.headoverhills.co.za</a></p>

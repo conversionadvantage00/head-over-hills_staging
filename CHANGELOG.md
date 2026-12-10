@@ -1,5 +1,13 @@
 # Changelog
 
+## v39 (2026-12-10): newsletter sign-up (on the preview branch until tested)
+- New "Notes from the Heads" newsletter sign-up at the top of the footer. It is the client's Brevo form ("Website Sign-ups" list, double opt-in) rebuilt in the site's own fonts and colours: first name, email address, the required tick box to agree to newsletters, the optional Hästens tick box, the unsubscribe note and a Subscribe button. The heading, description, tick-box wording and messages are the client's own from Brevo.
+- It sends to the client's Brevo form in the background and shows the result in place ("Thank you for signing up." or "Your subscription could not be saved. Please try again."). Brevo's hidden spam trap is included. If the background send cannot be made, the form posts the ordinary way and Brevo shows its own page.
+- Two short messages are new wording (not the client's): "Please add a valid email address." and "Please tick the box to agree to receive our newsletter."
+- On phones the two fields stack and the button is full width.
+- No CAPTCHA yet: it has to be switched on in the Brevo form first (Cloudflare Turnstile recommended), then the keys are wired in here.
+- This version is on the "preview" branch (preview.head-over-hills.pages.dev). It goes live when preview is merged into main.
+
 ## v38 (2026-12-04): go-live on headoverhillsluxuryretreat.co.za
 - Go-live switch: search engines are allowed in (the staging "noindex" line is removed), and the address used when the page is shared or indexed (canonical and social share links, including the share image) now points at https://headoverhillsluxuryretreat.co.za/.
 - Search engines can now read the pop-up text. The room descriptions, amenities, specials and activity details used to be stored in a way search engines skip, so the site could not be found for things like "Elephant Suite" or the golf special. The same text now sits in the page itself, hidden until its card is clicked. Nothing looks or behaves differently for visitors.
